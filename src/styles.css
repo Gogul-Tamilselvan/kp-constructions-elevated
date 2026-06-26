@@ -133,15 +133,6 @@
 @utility hairline {
   position: relative;
 }
-@utility hairline-x::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -1px;
-  height: 1px;
-  background: var(--color-line);
-}
 
 /* Marquee */
 @keyframes marquee {
