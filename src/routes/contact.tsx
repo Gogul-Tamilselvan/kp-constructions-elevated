@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { forwardRef, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -69,8 +69,10 @@ function ContactPage() {
         {/* LEFT — dark slab */}
         <aside className="relative isolate overflow-hidden bg-ink px-6 py-12 text-white sm:px-10 lg:px-14 lg:py-16">
           <div aria-hidden className="blueprint-bg pointer-events-none absolute inset-0 opacity-[0.06]" />
-          <div className="absolute -right-20 top-10 -z-10 h-[400px] w-[400px] rounded-full opacity-40 blur-[120px]"
-            style={{ background: "radial-gradient(circle at 30% 30%, rgba(35,135,219,0.5), transparent 60%), radial-gradient(circle at 70% 70%, rgba(109,190,46,0.4), transparent 60%)" }} />
+          <div
+            className="absolute -right-20 top-10 -z-10 h-[400px] w-[400px] rounded-full opacity-40 blur-[120px]"
+            style={{ background: "radial-gradient(circle at 30% 30%, rgba(35,135,219,0.5), transparent 60%), radial-gradient(circle at 70% 70%, rgba(109,190,46,0.4), transparent 60%)" }}
+          />
 
           <div className="relative flex h-full flex-col">
             <div>
@@ -123,9 +125,7 @@ function ContactPage() {
 
             <div className="mt-auto pt-10">
               <div aria-hidden className="font-display text-[clamp(48px,7vw,110px)] leading-[0.85] tracking-[-0.05em] text-white/[0.07] select-none">
-                KP
-                <br />
-                Constructions
+                KP<br />Constructions
               </div>
             </div>
           </div>
@@ -148,7 +148,7 @@ function ContactPage() {
                   <h2 className="mt-2 font-display text-2xl tracking-tight lg:text-3xl">A few details to get started.</h2>
                 </div>
 
-                {/* honeypot — hidden from users + screen readers */}
+                {/* honeypot */}
                 <div className="hidden" aria-hidden="true">
                   <label>
                     Company website
@@ -189,7 +189,7 @@ function ContactPage() {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="group inline-flex h-13 w-full items-center justify-between gap-2 rounded-full bg-ink py-3 pl-7 pr-2 text-[15px] font-medium text-white disabled:opacity-60"
+                  className="group inline-flex h-14 w-full items-center justify-between gap-2 rounded-full bg-ink pl-7 pr-2 text-[15px] font-medium text-white disabled:opacity-60"
                 >
                   {isSubmitting ? "Sending…" : "Send brief"}
                   <span className="grid h-10 w-10 place-items-center rounded-full bg-gradient-to-br from-blue to-green text-white transition-transform duration-500 group-hover:rotate-45">
@@ -203,7 +203,7 @@ function ContactPage() {
         </div>
       </div>
 
-      {/* Full-bleed map strip */}
+      {/* Map strip */}
       <div className="h-[300px] w-full overflow-hidden border-t border-line">
         <iframe
           title="KP Constructions HQ map"
@@ -222,11 +222,11 @@ type FieldProps = React.InputHTMLAttributes<HTMLInputElement> & {
   error?: string;
 };
 
-const Field = (() => {
-  const Cmp = (
-    { label, error, type = "text", ...rest }: FieldProps,
-    ref: React.Ref<HTMLInputElement>,
-  ) => (
+const Field = forwardRef<HTMLInputElement, FieldProps>(function Field(
+  { label, error, type = "text", ...rest },
+  ref,
+) {
+  return (
     <div>
       <label className="text-[11px] uppercase tracking-[0.18em] text-muted-ink">{label}</label>
       <input
@@ -238,36 +238,4 @@ const Field = (() => {
       {error && <p className="mt-1 text-xs text-red-600">{error}</p>}
     </div>
   );
-  // forwardRef wrapper so react-hook-form can attach refs
-  return Object.assign(
-    (props: FieldProps & { name: string }) => {
-      // eslint-disable-next-line react-hooks/rules-of-hooks
-      const Forwarded = (Cmp as unknown as React.ForwardRefExoticComponent<FieldProps & React.RefAttributes<HTMLInputElement>>);
-      return <Forwarded {...props} />;
-    },
-    {},
-  );
-})();
-
-// Forward ref properly
-const ForwardedField = (function () {
-  const Inner = (
-    { label, error, type = "text", ...rest }: FieldProps,
-    ref: React.Ref<HTMLInputElement>,
-  ) => (
-    <div>
-      <label className="text-[11px] uppercase tracking-[0.18em] text-muted-ink">{label}</label>
-      <input
-        ref={ref}
-        type={type}
-        {...rest}
-        className="mt-2 h-12 w-full rounded-xl border border-line bg-paper px-4 text-[15px] outline-none focus:border-ink"
-      />
-      {error && <p className="mt-1 text-xs text-red-600">{error}</p>}
-    </div>
-  );
-  return Object.assign({}, { Inner });
-})();
-// suppress unused warning
-void Field;
-void ForwardedField;
+});
