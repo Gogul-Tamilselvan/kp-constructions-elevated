@@ -21,7 +21,7 @@ function ProjectsLayout() {
     { to: "/projects/completed", label: "Completed" },
   ];
   return (
-    <div className="bg-paper">
+    <div className="">
       {/* Banner */}
       <section className="relative isolate overflow-hidden border-b border-line bg-paper-2/40 pt-[110px] pb-14 lg:pt-[130px] lg:pb-20">
         <BlueprintGrid className="opacity-50" />

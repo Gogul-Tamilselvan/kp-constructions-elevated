@@ -26,7 +26,7 @@ function StrengthsServicesPage() {
   const active = services[activeService];
 
   return (
-    <div className="bg-paper">
+    <div className="">
       {/* Banner — split label / quote */}
       <section className="container-x pt-[110px] pb-16 lg:pt-[130px] lg:pb-24">
         <div className="grid gap-10 lg:grid-cols-[1fr_1fr] lg:items-end">
