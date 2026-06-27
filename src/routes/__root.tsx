@@ -12,6 +12,8 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { LenisProvider } from "@/components/motion/LenisProvider";
+import { Navbar } from "@/components/layout/Navbar";
+import { Footer } from "@/components/layout/Footer";
 
 function NotFoundComponent() {
   return (
@@ -56,8 +58,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "theme-color", content: "#111827" },
       { property: "og:site_name", content: "KP Constructions" },
       { property: "og:type", content: "website" },
-      { property: "og:title", content: "KP Constructions — Engineering Tomorrow's Infrastructure" },
-      { property: "og:description", content: "Premium residential, commercial, industrial and steel-structure construction across India." },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
@@ -101,7 +101,11 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <LenisProvider>
-        <Outlet />
+        <Navbar />
+        <main className="relative min-h-screen">
+          <Outlet />
+        </main>
+        <Footer />
       </LenisProvider>
     </QueryClientProvider>
   );
