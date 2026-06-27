@@ -28,7 +28,7 @@ function StrengthsServicesPage() {
   return (
     <div className="bg-paper">
       {/* Banner — split label / quote */}
-      <section className="container-x pt-[140px] pb-16 lg:pt-[180px] lg:pb-24">
+      <section className="container-x pt-[110px] pb-16 lg:pt-[130px] lg:pb-24">
         <div className="grid gap-10 lg:grid-cols-[1fr_1fr] lg:items-end">
           <div>
             <div className="text-[11px] uppercase tracking-[0.22em] text-muted-ink">/ Strengths &amp; Services</div>
@@ -45,7 +45,7 @@ function StrengthsServicesPage() {
       </section>
 
       {/* STRENGTHS — sticky rail + scroll panel */}
-      <section className="container-x py-20 lg:py-28">
+      <section className="container-x py-14 lg:py-18">
         <div className="grid gap-12 lg:grid-cols-[360px_1fr] lg:gap-20">
           {/* sticky rail */}
           <div className="lg:sticky lg:top-32 lg:self-start">
@@ -101,9 +101,9 @@ function StrengthsServicesPage() {
 
       {/* SERVICES — left numbered list + right large showcase */}
       <section className="border-t border-line bg-ink text-white">
-        <div className="container-x py-24 lg:py-32">
+        <div className="container-x py-16 lg:py-14">
           <div className="text-[11px] uppercase tracking-[0.22em] text-white/50">/ Services</div>
-          <h2 className="mt-6 max-w-3xl font-display text-[clamp(36px,5vw,68px)] leading-[1] tracking-[-0.035em]">
+          <h2 className="mt-6 max-w-3xl font-display text-[clamp(30px,4vw,52px)] leading-[1] tracking-[-0.035em]">
             <MaskedText>Six disciplines.</MaskedText>{" "}
             <MaskedText><em className="italic text-white/55">One standard of work.</em></MaskedText>
           </h2>
@@ -155,7 +155,7 @@ function StrengthsServicesPage() {
       </section>
 
       {/* Process strip — numbered chevron */}
-      <section className="container-x py-24 lg:py-32">
+      <section className="container-x py-16 lg:py-14">
         <div className="flex items-end justify-between gap-6">
           <div>
             <div className="text-[11px] uppercase tracking-[0.22em] text-muted-ink">/ How we work</div>

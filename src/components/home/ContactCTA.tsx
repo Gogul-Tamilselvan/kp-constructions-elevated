@@ -11,7 +11,7 @@ export function ContactCTA() {
         <div className="absolute inset-0 bg-gradient-to-tr from-ink via-ink/85 to-ink/30" />
         <div className="absolute inset-0 blueprint-bg opacity-[0.07]" />
 
-        <div className="relative grid gap-10 px-8 py-20 text-white md:grid-cols-[1.4fr_1fr] md:px-16 md:py-28">
+        <div className="relative grid gap-10 px-8 py-14 text-white md:grid-cols-[1.4fr_1fr] md:px-16 md:py-18">
           <h2 className="font-display text-[clamp(40px,6vw,96px)] leading-[0.95] tracking-[-0.035em] text-balance">
             <MaskedText>Ready to build </MaskedText>
             <MaskedText><em className="italic text-white/70">your next project?</em></MaskedText>

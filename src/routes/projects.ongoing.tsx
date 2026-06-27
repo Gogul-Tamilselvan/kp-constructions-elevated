@@ -56,11 +56,11 @@ function ProgressRing({ value }: { value: number }) {
 
 function OngoingPage() {
   return (
-    <section className="container-x py-20 lg:py-28">
+    <section className="container-x py-14 lg:py-18">
       <FadeUp className="flex items-center gap-3 text-sm text-muted-ink">
         <span className="h-2 w-2 animate-pulse rounded-full bg-green" /> Live data — updated weekly
       </FadeUp>
-      <h2 className="mt-6 max-w-3xl font-display text-[clamp(36px,5vw,68px)] leading-[1] tracking-[-0.035em]">
+      <h2 className="mt-6 max-w-3xl font-display text-[clamp(30px,4vw,52px)] leading-[1] tracking-[-0.035em]">
         <MaskedText>Currently under</MaskedText>{" "}
         <MaskedText><em className="italic gradient-text">construction.</em></MaskedText>
       </h2>

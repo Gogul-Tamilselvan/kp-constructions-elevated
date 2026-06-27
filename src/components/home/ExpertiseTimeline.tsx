@@ -13,7 +13,7 @@ const steps = [
 export function ExpertiseTimeline() {
   return (
     <section className="section-y">
-      <div className="container-x grid gap-16 lg:grid-cols-[1fr_1.1fr] lg:gap-24">
+      <div className="container-x grid gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
         <div>
           <div className="text-[11px] uppercase tracking-[0.22em] text-muted-ink">/ Our expertise</div>
           <h2 className="mt-5 font-display text-[clamp(36px,4.8vw,64px)] leading-[1] tracking-[-0.035em] text-balance">

@@ -23,7 +23,7 @@ export function Hero() {
   }, [mx, my]);
 
   return (
-    <section className="relative isolate overflow-hidden pt-[120px] lg:pt-[140px]">
+    <section className="relative isolate overflow-hidden pt-[96px] lg:pt-[110px]">
       <BlueprintGrid className="opacity-[0.55]" />
       {/* Drawn construction lines */}
       <svg aria-hidden className="pointer-events-none absolute inset-0 -z-10 h-full w-full" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">

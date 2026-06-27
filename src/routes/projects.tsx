@@ -23,7 +23,7 @@ function ProjectsLayout() {
   return (
     <div className="bg-paper">
       {/* Banner */}
-      <section className="relative isolate overflow-hidden border-b border-line bg-paper-2/40 pt-[140px] pb-14 lg:pt-[180px] lg:pb-20">
+      <section className="relative isolate overflow-hidden border-b border-line bg-paper-2/40 pt-[110px] pb-14 lg:pt-[130px] lg:pb-20">
         <BlueprintGrid className="opacity-50" />
         <div className="container-x relative">
           <div className="flex flex-col items-start justify-between gap-10 lg:flex-row lg:items-end">

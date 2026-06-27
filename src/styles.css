@@ -97,7 +97,7 @@
 }
 
 @utility section-y {
-  padding-block: clamp(72px, 11vw, 140px);
+  padding-block: clamp(48px, 7vw, 96px);
 }
 
 @utility text-balance {
