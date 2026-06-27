@@ -1,5 +1,6 @@
 import { Logo } from "./Logo";
 import { ArrowUpRight } from "lucide-react";
+import { Link } from "@tanstack/react-router";
 import { services, company } from "@/lib/content";
 
 export function Footer() {
@@ -24,15 +25,22 @@ export function Footer() {
             </form>
           </div>
           {[
-            { title: "Company", links: ["About", "Process", "Projects", "Careers", "Contact"] },
-            { title: "Services", links: services.map((s) => s.title) },
-            { title: "Connect", links: ["LinkedIn", "Instagram", "YouTube", "WhatsApp", "Email"] },
+            { title: "Company", links: [
+              { l: "Home", to: "/" }, { l: "About Us", to: "/about" },
+              { l: "Strengths & Services", to: "/strengths-services" },
+              { l: "Gallery", to: "/gallery" }, { l: "Contact", to: "/contact" },
+            ] as { l: string; to: string }[] },
+            { title: "Projects", links: [
+              { l: "Ongoing Projects", to: "/projects/ongoing" },
+              { l: "Completed Projects", to: "/projects/completed" },
+            ] as { l: string; to: string }[] },
+            { title: "Services", links: services.map((s) => ({ l: s.title, to: "/strengths-services" })) },
           ].map((col) => (
             <div key={col.title}>
               <div className="text-xs uppercase tracking-[0.18em] text-white/50">{col.title}</div>
               <ul className="mt-5 space-y-3">
                 {col.links.map((l) => (
-                  <li key={l}><a href="#" className="text-[15px] text-white/80 transition-colors hover:text-white">{l}</a></li>
+                  <li key={l.l}><Link to={l.to} className="text-[15px] text-white/80 transition-colors hover:text-white">{l.l}</Link></li>
                 ))}
               </ul>
             </div>
