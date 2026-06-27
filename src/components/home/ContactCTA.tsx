@@ -1,4 +1,5 @@
 import { ArrowUpRight, Phone } from "lucide-react";
+import { Link } from "@tanstack/react-router";
 import cta from "@/assets/cta-banner.jpg";
 import { MaskedText, FadeUp } from "@/components/motion/primitives";
 
@@ -20,10 +21,10 @@ export function ContactCTA() {
               Tell us about your site, scope and timeline. A senior engineer replies within one business day.
             </p>
             <div className="flex flex-wrap items-center gap-3">
-              <a href="#contact" className="group inline-flex h-14 items-center gap-2 rounded-full bg-white pl-7 pr-2 text-[15px] font-medium text-ink">
+              <Link to="/contact" className="group inline-flex h-14 items-center gap-2 rounded-full bg-white pl-7 pr-2 text-[15px] font-medium text-ink">
                 Get free consultation
                 <span className="grid h-10 w-10 place-items-center rounded-full bg-ink text-white transition-transform duration-500 group-hover:rotate-45"><ArrowUpRight className="h-5 w-5" /></span>
-              </a>
+              </Link>
               <a href="tel:+919876543210" className="inline-flex h-14 items-center gap-3 rounded-full border border-white/30 px-6 text-[15px] text-white">
                 <Phone className="h-4 w-4" /> Call now
               </a>

@@ -1,5 +1,6 @@
 import { motion, useMotionValue, useSpring, useTransform } from "motion/react";
 import { ArrowUpRight, Phone, Play } from "lucide-react";
+import { Link } from "@tanstack/react-router";
 import heroImg from "@/assets/hero-construction.jpg";
 import { MaskedText, FadeUp, MagneticButton, BlueprintGrid } from "@/components/motion/primitives";
 import { useEffect } from "react";
