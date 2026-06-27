@@ -1,69 +1,38 @@
+## Scope
 
-# Multi-page Restructure for KP Constructions
+Three changes across the site:
 
-Convert the current long-scroll homepage into a true multi-page site. Each page gets its own route file, its own `head()` metadata, and a **distinct layout language** — no two pages share the same composition, hero treatment, or section rhythm.
+### 1. Working Contact inquiry form
+- Enable Lovable Cloud (provisions Postgres + server runtime).
+- Migration: create `public.inquiries` table (id, name, email, phone, service, message, status default `'new'`, created_at). Add GRANTs, enable RLS, allow `anon` INSERT only; SELECT/UPDATE restricted to `admin` role via `has_role`.
+- Server function `submitInquiry` in `src/lib/inquiries.functions.ts`:
+  - Zod validation (name 2–100, email, phone optional regex, service enum, message 10–1000, all trimmed).
+  - Inserts via publishable-key server client.
+  - Returns `{ ok, id }` or typed error.
+- Wire `src/routes/contact.tsx` form to `useServerFn(submitInquiry)` with React Hook Form + zodResolver. Show inline field errors, disable submit while pending, keep the existing success state on resolve, toast on failure. Mirror the same zod schema on client and server (shared in `src/lib/inquiries.schema.ts`).
+- No admin UI in this pass — inquiries land in the DB for admin review (admin panel comes later per brief).
 
-## Route map
+### 2. Unified lightbox component
+- New `src/components/ui/Lightbox.tsx`: controlled `open`, `images: { src, alt, caption? }[]`, `index`, `onIndexChange`, `onClose`.
+- Features: focus trap, Esc/←/→ keys, click backdrop to close, prev/next buttons, counter, caption, prefetch neighbors, body scroll lock, `role="dialog"` + `aria-modal`, returns focus to trigger on close, `prefers-reduced-motion` aware.
+- Refactor `src/routes/gallery.tsx` and `src/routes/projects.completed.tsx` to consume it; delete their bespoke viewers.
 
-```
-src/routes/
-  __root.tsx              → shared Navbar + Footer + Lenis
-  index.tsx               → Home (/)
-  about.tsx               → About Us (/about)
-  strengths-services.tsx  → Strengths & Services (/strengths-services)
-  projects.tsx            → Projects layout (/projects) with <Outlet/>
-  projects.index.tsx      → redirect → /projects/completed
-  projects.ongoing.tsx    → Ongoing Projects (/projects/ongoing)
-  projects.completed.tsx  → Completed Projects (/projects/completed)
-  gallery.tsx             → Gallery (/gallery)
-  contact.tsx             → Contact Us (/contact)
-```
-
-## Navbar
-
-Replace anchor links with `<Link>` routes. The **Projects** item becomes a dropdown menu (hover on desktop, tap-expand on mobile) with two children: *Ongoing Projects* and *Completed Projects*. Active route gets an underline indicator.
-
-## Distinct layout per page
-
-Each page uses a different signature composition so the site doesn't feel templated:
-
-| Page | Layout signature |
-|---|---|
-| **Home** | Keep existing split hero + condensed teasers (services preview, 3 featured projects, CTA). Trim duplicate sections that now live on dedicated pages. |
-| **About Us** | Editorial magazine layout: oversized Fraunces headline, two-column text + pull-quote, founder/leadership strip, timeline of milestones, stats band, values triptych. No hero image — typography-led. |
-| **Strengths & Services** | Left **sticky vertical tab rail** (strengths list) + right scroll-synced content panels with icon + benefit grid. Below: full-bleed horizontal services accordion (reuses `ServicesPanels` component). Process timeline at the bottom. |
-| **Projects (layout)** | Shared page chrome: full-bleed banner with switcher pills (Ongoing / Completed) acting as sub-nav, then `<Outlet />`. |
-| **Ongoing** | Vertical alternating zigzag cards (image left/right) with large progress rings, live status chip, milestone list. |
-| **Completed** | Asymmetric **masonry grid** with category filter chips and lightbox-style detail expansion. Uses existing project images. |
-| **Gallery** | Pinterest-style **broken-grid masonry** (varied aspect ratios), category filter (Industrial / Commercial / Residential / Steel / Sites), click-to-open lightbox with keyboard nav. |
-| **Contact Us** | **Split-screen 50/50**: left = dark `#111827` panel with large wordmark, contact cards (phone/email/hours), socials, embedded map. Right = light glass form panel. Full viewport height, no traditional sections above. |
-
-## SEO
-
-Each route declares its own `head()` with unique `title`, `description`, `og:title`, `og:description`. Leaf project/gallery pages add `og:image` from a representative image. Root `head()` keeps site-wide favicon + theme-color only (no `og:image`).
-
-## Reuse
-
-Existing components stay and are reorganized:
-- `Hero`, condensed previews → home
-- `About`, `ExpertiseTimeline` → about
-- `ServicesPanels`, `WhyBento`, `WorkProcess`, `QualitySafety` → strengths-services
-- `FeaturedProjects` → completed (with filter expanded)
-- `OngoingProjects` → ongoing (expanded to vertical zigzag)
-- `Contact`, `ContactCTA` → contact
-- New `GalleryMasonry` + `Lightbox` components for /gallery
-- New `ProjectsSubnav` for /projects layout
-- New `NavDropdown` for Projects menu
+### 3. Tighten section sizing site-wide
+Sections currently use oversized vertical rhythm and display type. Reduce globally rather than per-page:
+- In `src/styles.css`: shrink section padding utility (e.g. `py-32/40` → `py-16 md:py-20`), reduce display font scale (`--text-display`, `--text-hero` down ~20–25%), tighten container max-width where it reads as empty.
+- Sweep route files (`index`, `about`, `strengths-services`, `projects.*`, `gallery`, `contact`) to:
+  - Replace `min-h-screen` hero shells with `min-h-[70vh]` or auto.
+  - Drop hero/section padding one step (`py-40` → `py-24`, `py-32` → `py-20`, `py-24` → `py-16`).
+  - Reduce heading sizes one step (`text-8xl` → `text-6xl`, `text-7xl` → `text-5xl`, etc.) while keeping editorial hierarchy.
+  - Tighten gaps in bento/masonry grids (`gap-8` → `gap-5`).
+- Keep brand colors, fonts, layouts, and animations untouched — only spacing/scale.
 
 ## Technical notes
-
-- `projects.tsx` parent renders `<Outlet />` only (layout route pattern).
-- `projects.index.tsx` uses `loader` with `redirect({ to: '/projects/completed' })`.
-- Navbar dropdown: Radix `NavigationMenu` for accessibility + Framer Motion for reveal.
-- Page transitions: light fade/slide via Framer Motion `AnimatePresence` keyed by `location.pathname` in `__root.tsx`.
-- All internal links migrate from `href="#section"` to `<Link to="/...">`.
+- Lovable Cloud must be enabled before the migration; without it `submitInquiry` has nowhere to write.
+- Form posts via TanStack `createServerFn` (same-origin, no CORS). Public submit endpoint — rate-limiting is out of scope unless requested; honeypot field added as light spam guard.
+- Lightbox lives in `src/components/ui/` so future pages (e.g. project detail) can reuse it.
 
 ## Out of scope
-
-- Admin panel, CMS wiring, real backend (content stays in `src/lib/content.ts`).
-- Project detail pages (`/projects/$slug`) — can be added later.
+- Admin dashboard / inquiry inbox UI.
+- Email notifications on new inquiry (can add via Resend connector later).
+- Visual redesign of any section — only size/spacing.
