@@ -11,7 +11,7 @@ export function FAQ() {
       <div className="container-x grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
         <div>
           <div className="text-[11px] uppercase tracking-[0.22em] text-muted-ink">/ FAQ</div>
-          <h2 className="mt-5 font-display text-[clamp(36px,4.6vw,60px)] leading-[1] tracking-[-0.035em]">
+          <h2 className="mt-5 font-display text-display-2 leading-[1] tracking-[-0.035em]">
             <MaskedText>Questions, </MaskedText>
             <MaskedText><em className="italic gradient-text">answered.</em></MaskedText>
           </h2>

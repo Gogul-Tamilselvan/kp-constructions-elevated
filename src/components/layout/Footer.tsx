@@ -1,9 +1,21 @@
+import { useState } from "react";
 import { Logo } from "./Logo";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Check } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { services, company } from "@/lib/content";
 
 export function Footer() {
+  const [subscribed, setSubscribed] = useState(false);
+  const [email, setEmail] = useState("");
+
+  const handleNewsletterSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (email.trim()) {
+      setSubscribed(true);
+      setEmail("");
+    }
+  };
+
   return (
     <footer className="relative overflow-hidden bg-ink text-white">
       <div className="blueprint-bg pointer-events-none absolute inset-0 opacity-[0.06]" />
@@ -14,14 +26,27 @@ export function Footer() {
             <p className="mt-6 max-w-sm text-[15px] leading-relaxed text-white/60">
               {company.tagline} Headquartered in {company.hq}, building across South India since 2021.
             </p>
-            <form className="mt-8 max-w-sm" onSubmit={(e) => e.preventDefault()}>
+            <form className="mt-8 max-w-sm" onSubmit={handleNewsletterSubmit}>
               <label className="text-xs uppercase tracking-[0.18em] text-white/50">Newsletter</label>
-              <div className="mt-3 flex h-12 items-center rounded-full border border-white/15 bg-white/[0.04] pl-5 pr-1">
-                <input type="email" required placeholder="your@email.com" className="flex-1 bg-transparent text-sm outline-none placeholder:text-white/40" />
-                <button className="grid h-10 w-10 place-items-center rounded-full bg-white text-ink" aria-label="Subscribe">
-                  <ArrowUpRight className="h-4 w-4" />
-                </button>
-              </div>
+              {subscribed ? (
+                <div className="mt-3 flex h-12 items-center gap-2 rounded-full border border-green/30 bg-green/10 px-5 text-sm text-green">
+                  <Check className="h-4 w-4" /> Subscribed — thank you!
+                </div>
+              ) : (
+                <div className="mt-3 flex h-12 items-center rounded-full border border-white/15 bg-white/[0.04] pl-5 pr-1">
+                  <input
+                    type="email"
+                    required
+                    placeholder="your@email.com"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    className="flex-1 bg-transparent text-sm outline-none placeholder:text-white/40"
+                  />
+                  <button className="grid h-10 w-10 place-items-center rounded-full bg-white text-ink transition-transform hover:scale-105" aria-label="Subscribe">
+                    <ArrowUpRight className="h-4 w-4" />
+                  </button>
+                </div>
+              )}
             </form>
           </div>
           {[
@@ -59,7 +84,7 @@ export function Footer() {
 
       {/* Massive wordmark */}
       <div aria-hidden className="container-x relative pb-10">
-        <div className="font-display text-[clamp(60px,15vw,260px)] leading-none tracking-[-0.05em] text-white/[0.04] select-none">
+        <div className="font-display text-display-1 leading-none tracking-[-0.05em] text-white/[0.04] select-none">
           KP&nbsp;Constructions
         </div>
       </div>

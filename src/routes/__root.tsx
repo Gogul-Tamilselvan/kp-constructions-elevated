@@ -15,6 +15,7 @@ import { LenisProvider } from "@/components/motion/LenisProvider";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { AmbientBackground } from "@/components/layout/AmbientBackground";
+import { ArrowUpRight } from "lucide-react";
 
 function NotFoundComponent() {
   return (
@@ -108,6 +109,16 @@ function RootComponent() {
           <Outlet />
         </main>
         <Footer />
+        {/* Sticky mobile CTA */}
+        <div className="fixed bottom-0 inset-x-0 z-40 p-4 pb-5 lg:hidden pointer-events-none">
+          <a
+            href="/contact"
+            className="pointer-events-auto flex h-14 w-full items-center justify-center gap-2 rounded-full bg-ink text-[15px] font-medium text-white shadow-lift backdrop-blur transition-colors hover:bg-ink-2"
+          >
+            Get Free Quote
+            <ArrowUpRight className="h-4 w-4" />
+          </a>
+        </div>
       </LenisProvider>
     </QueryClientProvider>
   );

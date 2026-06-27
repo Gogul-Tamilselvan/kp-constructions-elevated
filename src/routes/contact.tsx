@@ -65,7 +65,7 @@ function ContactPage() {
 
   return (
     <section className="pt-[72px]">
-      <div className="grid lg:min-h-[calc(100vh-72px)] lg:grid-cols-2">
+      <div className="grid lg:h-[calc(100svh-72px)] lg:grid-cols-2">
         {/* LEFT — dark slab */}
         <aside className="relative isolate overflow-hidden bg-ink px-6 py-12 text-white sm:px-10 lg:px-14 lg:py-16">
           <div aria-hidden className="blueprint-bg pointer-events-none absolute inset-0 opacity-[0.06]" />
@@ -77,7 +77,7 @@ function ContactPage() {
           <div className="relative flex h-full flex-col">
             <div>
               <div className="text-[11px] uppercase tracking-[0.22em] text-white/50">/ Contact</div>
-              <h1 className="mt-5 font-display text-[clamp(40px,5vw,72px)] leading-[0.95] tracking-[-0.04em]">
+              <h1 className="mt-5 font-display text-display-1 leading-[0.95] tracking-[-0.04em]">
                 <MaskedText>Let's plan</MaskedText>
                 <br />
                 <MaskedText><em className="italic gradient-text">your build.</em></MaskedText>
@@ -89,8 +89,8 @@ function ContactPage() {
 
             <ul className="mt-10 space-y-4">
               {[
-                { i: Phone, l: "Phone", v: company.phone, href: "tel:+919876543210" },
-                { i: Mail, l: "Email", v: company.email, href: "mailto:hello@kpconstructions.in" },
+                { i: Phone, l: "Phone", v: company.phone, href: "tel:+918610836498" },
+                { i: Mail, l: "Email", v: company.email, href: "mailto:info@kpconstructions.in" },
                 { i: MapPin, l: "Head office", v: company.hq },
                 { i: Clock, l: "Hours", v: company.hours },
               ].map((c) => {
@@ -124,7 +124,7 @@ function ContactPage() {
             </div>
 
             <div className="mt-auto pt-10">
-              <div aria-hidden className="font-display text-[clamp(48px,7vw,110px)] leading-[0.85] tracking-[-0.05em] text-white/[0.07] select-none">
+              <div aria-hidden className="font-display text-display-1 leading-[0.85] tracking-[-0.05em] text-white/[0.07] select-none">
                 KP<br />Constructions
               </div>
             </div>
@@ -132,7 +132,7 @@ function ContactPage() {
         </aside>
 
         {/* RIGHT — light form */}
-        <div className="relative flex items-center bg-paper px-6 py-12 sm:px-10 lg:px-14 lg:py-16">
+        <div className="relative flex items-center justify-center bg-paper px-6 py-12 sm:px-10 lg:px-14 lg:py-12 overflow-y-auto">
           <div className="w-full max-w-xl">
             {sent ? (
               <div className="flex flex-col items-start py-8">

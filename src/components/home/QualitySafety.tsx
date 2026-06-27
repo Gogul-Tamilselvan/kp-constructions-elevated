@@ -8,9 +8,9 @@ export function QualitySafety() {
       <div className="container-x relative">
         <div className="mx-auto max-w-3xl text-center">
           <div className="text-[11px] uppercase tracking-[0.22em] text-muted-ink">/ Quality &amp; Safety</div>
-          <h2 className="mt-5 font-display text-[clamp(36px,5vw,68px)] leading-[1] tracking-[-0.035em] text-balance">
+          <h2 className="mt-5 font-display text-display-2 leading-[1] tracking-[-0.035em] text-balance">
             <MaskedText>Quality is not a department.</MaskedText>{" "}
-            <MaskedText><em className="italic text-muted-ink">It's the work.</em></MaskedText>
+            <MaskedText><em className="italic gradient-text">It's the work.</em></MaskedText>
           </h2>
         </div>
 

@@ -9,9 +9,12 @@ export function Marquee() {
           Trusted by industry leaders across South India
         </div>
         <div className="relative w-full overflow-hidden [mask-image:linear-gradient(90deg,transparent,black_8%,black_92%,transparent)]">
-          <div className="flex w-max items-center gap-14 marquee">
+          <div className="flex w-max items-center gap-8 marquee">
             {row.map((c, i) => (
-              <span key={i} className="whitespace-nowrap font-display text-2xl tracking-tight text-muted-ink/80 transition-colors hover:text-ink">
+              <span
+                key={i}
+                className="inline-flex items-center whitespace-nowrap rounded-full border border-line bg-paper px-5 py-2.5 font-display text-lg tracking-tight text-ink/80 shadow-sm transition-all hover:border-blue/30 hover:text-ink hover:shadow-md"
+              >
                 {c}
               </span>
             ))}

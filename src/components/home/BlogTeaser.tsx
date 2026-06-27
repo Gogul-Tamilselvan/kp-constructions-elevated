@@ -12,9 +12,9 @@ export function BlogTeaser() {
     <section className="section-y">
       <div className="container-x">
         <div className="flex items-end justify-between gap-8">
-          <h2 className="font-display text-[clamp(36px,4.8vw,64px)] leading-[1] tracking-[-0.035em] max-w-2xl">
+          <h2 className="font-display text-display-2 leading-[1] tracking-[-0.035em] max-w-2xl">
             <MaskedText>Field notes from </MaskedText>
-            <MaskedText><em className="italic">the site.</em></MaskedText>
+            <MaskedText><em className="italic gradient-text">the site.</em></MaskedText>
           </h2>
           <a href="#" className="hidden items-center gap-2 text-sm text-muted-ink hover:text-ink md:inline-flex">All articles <ArrowUpRight className="h-4 w-4" /></a>
         </div>

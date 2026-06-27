@@ -12,7 +12,7 @@ export function Contact() {
         {/* LEFT */}
         <div>
           <div className="text-[11px] uppercase tracking-[0.22em] text-muted-ink">/ Contact</div>
-          <h2 className="mt-5 font-display text-[clamp(40px,5vw,68px)] leading-[1] tracking-[-0.035em] text-balance">
+          <h2 className="mt-5 font-display text-display-2 leading-[1] tracking-[-0.035em] text-balance">
             <MaskedText>Let's plan</MaskedText>
             <br />
             <MaskedText><em className="italic gradient-text">your build.</em></MaskedText>

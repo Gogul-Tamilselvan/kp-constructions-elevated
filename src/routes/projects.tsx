@@ -29,7 +29,7 @@ function ProjectsLayout() {
           <div className="flex flex-col items-start justify-between gap-10 lg:flex-row lg:items-end">
             <div>
               <div className="text-[11px] uppercase tracking-[0.22em] text-muted-ink">/ Portfolio</div>
-              <h1 className="mt-6 font-display text-[clamp(52px,8vw,128px)] leading-[0.9] tracking-[-0.04em]">
+              <h1 className="mt-6 font-display text-display-1 leading-[0.9] tracking-[-0.04em]">
                 <MaskedText>Projects.</MaskedText>
               </h1>
             </div>

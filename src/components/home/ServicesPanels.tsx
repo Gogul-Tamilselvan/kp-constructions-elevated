@@ -13,9 +13,9 @@ export function ServicesPanels() {
         <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
           <div>
             <div className="text-[11px] uppercase tracking-[0.22em] text-white/50">/ Services</div>
-            <h2 className="mt-5 max-w-3xl font-display text-[clamp(36px,5vw,68px)] leading-[1] tracking-[-0.035em]">
+            <h2 className="mt-5 max-w-3xl font-display text-display-2 leading-[1] tracking-[-0.035em]">
               <MaskedText>Six disciplines.</MaskedText>{" "}
-              <MaskedText><em className="italic text-white/60">One standard of work.</em></MaskedText>
+              <MaskedText><em className="italic gradient-text">One standard of work.</em></MaskedText>
             </h2>
           </div>
           <a href="/contact" className="inline-flex items-center gap-2 text-sm text-white/70 hover:text-white">

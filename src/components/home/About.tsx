@@ -18,9 +18,9 @@ export function About() {
 
         <div className="relative">
           <div className="text-[11px] uppercase tracking-[0.22em] text-muted-ink">/ About</div>
-          <h2 className="mt-5 font-display text-[clamp(40px,5.4vw,72px)] leading-[0.98] tracking-[-0.035em] text-balance">
+          <h2 className="mt-5 font-display text-display-2 leading-[0.98] tracking-[-0.035em] text-balance">
             <MaskedText>A construction firm built on</MaskedText>{" "}
-            <MaskedText><em className="italic text-muted-ink">discipline, not slogans.</em></MaskedText>
+            <MaskedText><em className="italic gradient-text">discipline, not slogans.</em></MaskedText>
           </h2>
 
           <FadeUp delay={0.15} className="mt-8 max-w-[520px] text-[17px] leading-[1.7] text-muted-ink">

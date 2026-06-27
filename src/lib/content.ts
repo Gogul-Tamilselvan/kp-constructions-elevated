@@ -8,8 +8,8 @@ export const company = {
   name: "KP Constructions",
   established: "June 2021",
   hq: "Trichy, Tamil Nadu, India",
-  phone: "+91 98765 43210",
-  email: "hello@kpconstructions.in",
+  phone: "+91 86108 36498",
+  email: "info@kpconstructions.in",
   hours: "Mon–Sat · 9:00–18:00",
   tagline: "Engineering tomorrow's infrastructure, today.",
   intro:
@@ -104,7 +104,7 @@ export const testimonials = [
   {
     quote:
       "KP Constructions completed our 5-acre industrial facility ahead of schedule and under budget. Their site discipline is the best we've worked with.",
-    name: "Operations Director", role: "KR Fuels",
+    name: "Mr. Rajan K.", role: "Operations Director, KR Fuels",
   },
   {
     quote:
@@ -114,7 +114,17 @@ export const testimonials = [
   {
     quote:
       "Industrial flooring is unforgiving work. Two years in, the surface is still perfect — no cracks, no dusting, no excuses.",
-    name: "Plant Manager", role: "Suriyan Mark",
+    name: "Mr. Suresh M.", role: "Plant Manager, Suriyan Mark",
+  },
+  {
+    quote:
+      "From foundation to handover, their weekly reporting kept us in full control. Zero surprises, just progress.",
+    name: "Mr. Karthik R.", role: "Managing Director, KR Gases Pvt. Ltd.",
+  },
+  {
+    quote:
+      "We've built three projects with KP across two cities. Same quality, same discipline every time. That's rare in this industry.",
+    name: "Mr. Senthil P.", role: "Director, SR Craft",
   },
 ];
 

@@ -12,9 +12,9 @@ export function ContactCTA() {
         <div className="absolute inset-0 blueprint-bg opacity-[0.07]" />
 
         <div className="relative grid gap-10 px-8 py-14 text-white md:grid-cols-[1.4fr_1fr] md:px-16 md:py-18">
-          <h2 className="font-display text-[clamp(40px,6vw,96px)] leading-[0.95] tracking-[-0.035em] text-balance">
+          <h2 className="font-display text-display-2 leading-[0.95] tracking-[-0.035em] text-balance">
             <MaskedText>Ready to build </MaskedText>
-            <MaskedText><em className="italic text-white/70">your next project?</em></MaskedText>
+            <MaskedText><em className="italic gradient-text">your next project?</em></MaskedText>
           </h2>
           <FadeUp delay={0.2} className="flex flex-col items-start justify-end gap-4">
             <p className="max-w-sm text-[15px] leading-[1.6] text-white/70">
@@ -25,7 +25,7 @@ export function ContactCTA() {
                 Get free consultation
                 <span className="grid h-10 w-10 place-items-center rounded-full bg-ink text-white transition-transform duration-500 group-hover:rotate-45"><ArrowUpRight className="h-5 w-5" /></span>
               </Link>
-              <a href="tel:+919876543210" className="inline-flex h-14 items-center gap-3 rounded-full border border-white/30 px-6 text-[15px] text-white">
+              <a href="tel:+918610836498" className="inline-flex h-14 items-center gap-3 rounded-full border border-white/30 px-6 text-[15px] text-white">
                 <Phone className="h-4 w-4" /> Call now
               </a>
             </div>

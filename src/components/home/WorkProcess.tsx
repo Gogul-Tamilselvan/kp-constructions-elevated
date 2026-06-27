@@ -13,9 +13,9 @@ export function WorkProcess() {
       <div className="container-x">
         <div className="max-w-2xl">
           <div className="text-[11px] uppercase tracking-[0.22em] text-muted-ink">/ Process</div>
-          <h2 className="mt-5 font-display text-[clamp(36px,4.8vw,64px)] leading-[1] tracking-[-0.035em] text-balance">
+          <h2 className="mt-5 font-display text-display-2 leading-[1] tracking-[-0.035em] text-balance">
             <MaskedText>Six steps. </MaskedText>
-            <MaskedText><em className="italic">Zero surprises.</em></MaskedText>
+            <MaskedText><em className="italic gradient-text">Zero surprises.</em></MaskedText>
           </h2>
         </div>
 

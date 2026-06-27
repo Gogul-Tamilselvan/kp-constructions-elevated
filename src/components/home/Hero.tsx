@@ -1,8 +1,7 @@
 import { motion, useMotionValue, useSpring, useTransform } from "motion/react";
-import { ArrowUpRight, Phone, Play } from "lucide-react";
-import { Link } from "@tanstack/react-router";
+import { ArrowUpRight, Phone } from "lucide-react";
 import heroImg from "@/assets/hero-construction.jpg";
-import { MaskedText, FadeUp, MagneticButton, BlueprintGrid } from "@/components/motion/primitives";
+import { MaskedText, FadeUp, BlueprintGrid } from "@/components/motion/primitives";
 import { useEffect } from "react";
 
 export function Hero() {
@@ -42,7 +41,7 @@ export function Hero() {
             Years building India
           </motion.div>
 
-          <h1 className="mt-7 font-display text-[clamp(48px,7.5vw,108px)] leading-[0.95] tracking-[-0.04em]">
+          <h1 className="mt-7 font-display text-display-1 leading-[0.95] tracking-[-0.04em]">
             <MaskedText>Building tomorrow's</MaskedText>
             <br />
             <MaskedText>infrastructure,</MaskedText>{" "}
@@ -60,10 +59,10 @@ export function Hero() {
                 <ArrowUpRight className="h-5 w-5" />
               </span>
             </a>
-            <MagneticButton className="inline-flex h-14 items-center gap-3 rounded-full border border-line bg-paper/70 px-6 text-[15px] font-medium backdrop-blur">
-              <span className="grid h-8 w-8 place-items-center rounded-full bg-ink text-white"><Play className="h-3.5 w-3.5 fill-white" /></span>
-              Watch our story
-            </MagneticButton>
+            <a href="tel:+918610836498" className="inline-flex h-14 items-center gap-3 rounded-full border border-line bg-paper/70 px-6 text-[15px] font-medium backdrop-blur transition-colors hover:border-ink/30">
+              <span className="grid h-8 w-8 place-items-center rounded-full bg-ink text-white"><Phone className="h-3.5 w-3.5" /></span>
+              Call us directly
+            </a>
           </FadeUp>
 
           <FadeUp delay={0.7} className="mt-14 grid max-w-md grid-cols-3 gap-6 border-t border-line pt-7">
@@ -119,7 +118,7 @@ export function Hero() {
               initial={{ opacity: 0, x: 30 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 1, delay: 0.9 }}
-              className="absolute -right-3 top-10 w-[180px] rounded-2xl border border-line bg-paper p-4 shadow-lift md:-right-8"
+              className="absolute -right-3 top-10 hidden w-[180px] rounded-2xl border border-line bg-paper p-4 shadow-lift md:-right-8 lg:block"
             >
               <div className="text-[11px] uppercase tracking-[0.14em] text-muted-ink">Current sites</div>
               <div className="mt-2 font-display text-4xl">07</div>

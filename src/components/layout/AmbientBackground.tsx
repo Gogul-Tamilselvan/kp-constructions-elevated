@@ -35,8 +35,11 @@ function useReduceMotion() {
   const [reduced, setReduced] = useState(false);
   useEffect(() => {
     const sys = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const isTouchDevice = "ontouchstart" in window || navigator.maxTouchPoints > 0;
+    const isMobile = window.innerWidth < 768;
     const stored = window.localStorage.getItem(STORAGE_KEY);
-    setReduced(stored ? stored === "1" : sys);
+    // Auto-reduce on mobile/touch for performance
+    setReduced(stored ? stored === "1" : sys || (isTouchDevice && isMobile));
   }, []);
   const toggle = () => {
     setReduced((r) => {

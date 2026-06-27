@@ -16,7 +16,7 @@ export function ExpertiseTimeline() {
       <div className="container-x grid gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
         <div>
           <div className="text-[11px] uppercase tracking-[0.22em] text-muted-ink">/ Our expertise</div>
-          <h2 className="mt-5 font-display text-[clamp(36px,4.8vw,64px)] leading-[1] tracking-[-0.035em] text-balance">
+          <h2 className="mt-5 font-display text-display-2 leading-[1] tracking-[-0.035em] text-balance">
             <MaskedText>From the first sketch</MaskedText>
             <br />
             <MaskedText><em className="italic gradient-text">to the final inspection.</em></MaskedText>

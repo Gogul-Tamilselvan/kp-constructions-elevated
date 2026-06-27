@@ -2,9 +2,14 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Hero } from "@/components/home/Hero";
 import { Marquee } from "@/components/home/Marquee";
 import { WhyBento } from "@/components/home/WhyBento";
+import { ServicesPanels } from "@/components/home/ServicesPanels";
+import { WorkProcess } from "@/components/home/WorkProcess";
 import { FeaturedProjects } from "@/components/home/FeaturedProjects";
+import { OngoingProjects } from "@/components/home/OngoingProjects";
 import { Testimonials } from "@/components/home/Testimonials";
+import { FAQ } from "@/components/home/FAQ";
 import { ContactCTA } from "@/components/home/ContactCTA";
+
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -26,8 +31,12 @@ function HomePage() {
       <Hero />
       <Marquee />
       <WhyBento />
+      <ServicesPanels />
+      <WorkProcess />
       <FeaturedProjects />
+      <OngoingProjects />
       <Testimonials />
+      <FAQ />
       <ContactCTA />
     </>
   );
