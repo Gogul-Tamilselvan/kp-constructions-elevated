@@ -35,7 +35,7 @@ function AboutPage() {
         <div className="grid gap-10 lg:grid-cols-[1fr_320px] lg:gap-20">
           <div>
             <div className="text-[11px] uppercase tracking-[0.22em] text-muted-ink">/ Chapter one</div>
-            <h1 className="mt-6 font-display text-[clamp(56px,10vw,180px)] leading-[0.86] tracking-[-0.05em]">
+            <h1 className="mt-6 font-display text-[clamp(40px,7vw,120px)] leading-[0.86] tracking-[-0.05em]">
               <MaskedText>A construction</MaskedText>
               <br />
               <MaskedText>firm built on</MaskedText>
@@ -55,7 +55,7 @@ function AboutPage() {
       </section>
 
       {/* Two-column magazine body + pull quote */}
-      <section className="container-x border-t border-line py-24 lg:py-32">
+      <section className="container-x border-t border-line py-16 lg:py-14">
         <div className="grid gap-12 lg:grid-cols-[1fr_1.2fr] lg:gap-20">
           <FadeUp>
             <div className="text-[11px] uppercase tracking-[0.22em] text-blue">/ Who we are</div>
@@ -82,7 +82,7 @@ function AboutPage() {
 
       {/* Stats band — dark slab */}
       <section className="bg-ink text-white">
-        <div className="container-x grid gap-y-12 py-24 sm:grid-cols-2 lg:grid-cols-4 lg:py-32">
+        <div className="container-x grid gap-y-12 py-16 sm:grid-cols-2 lg:grid-cols-4 lg:py-14">
           {[
             { v: 4, s: "+", l: "Years operating" },
             { v: 20, s: "+", l: "Major projects" },
@@ -100,8 +100,8 @@ function AboutPage() {
       </section>
 
       {/* Timeline — vertical newspaper rail */}
-      <section className="container-x py-24 lg:py-32">
-        <div className="grid gap-16 lg:grid-cols-[360px_1fr] lg:gap-24">
+      <section className="container-x py-16 lg:py-14">
+        <div className="grid gap-10 lg:grid-cols-[360px_1fr] lg:gap-16">
           <div className="lg:sticky lg:top-32 lg:self-start">
             <div className="text-[11px] uppercase tracking-[0.22em] text-muted-ink">/ Milestones</div>
             <h2 className="mt-6 font-display text-[clamp(36px,4vw,56px)] leading-[1] tracking-[-0.03em]">
@@ -128,7 +128,7 @@ function AboutPage() {
       </section>
 
       {/* Values triptych */}
-      <section className="border-t border-line bg-paper-2/50 py-24 lg:py-32">
+      <section className="border-t border-line bg-paper-2/50 py-16 lg:py-14">
         <div className="container-x">
           <div className="text-[11px] uppercase tracking-[0.22em] text-muted-ink">/ What guides us</div>
           <div className="mt-12 grid gap-px overflow-hidden rounded-[28px] bg-line md:grid-cols-3">
@@ -149,7 +149,7 @@ function AboutPage() {
       </section>
 
       {/* CTA */}
-      <section className="container-x py-24">
+      <section className="container-x py-16">
         <div className="flex flex-col items-start justify-between gap-8 border-t border-ink pt-10 md:flex-row md:items-center">
           <p className="max-w-xl font-display text-[clamp(28px,3vw,44px)] leading-[1.1] tracking-[-0.025em]">
             Want to see the discipline on a live site? We'll arrange a walkthrough.

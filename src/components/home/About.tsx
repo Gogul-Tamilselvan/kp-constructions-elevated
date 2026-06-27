@@ -4,7 +4,7 @@ import aboutImg from "@/assets/about-building.jpg";
 export function About() {
   return (
     <section id="about" className="section-y relative">
-      <div className="container-x grid gap-16 lg:grid-cols-[1.1fr_1fr] lg:gap-24">
+      <div className="container-x grid gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
         <ParallaxY range={40}>
           <div className="relative aspect-[4/5] overflow-hidden rounded-[32px]">
             <img src={aboutImg} alt="Completed industrial campus" className="h-full w-full object-cover" loading="lazy" width={1600} height={1200} />
