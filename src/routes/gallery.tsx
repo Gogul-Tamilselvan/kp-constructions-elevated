@@ -1,8 +1,8 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { motion, AnimatePresence } from "motion/react";
-import { X, ChevronLeft, ChevronRight } from "lucide-react";
 import { MaskedText, FadeUp } from "@/components/motion/primitives";
+import { Lightbox, type LightboxImage } from "@/components/ui/Lightbox";
 import img1 from "@/assets/project-industrial.jpg";
 import img2 from "@/assets/project-hospital.jpg";
 import img3 from "@/assets/project-residential.jpg";
@@ -49,32 +49,35 @@ export const Route = createFileRoute("/gallery")({
 function GalleryPage() {
   const [cat, setCat] = useState<Cat>("All");
   const [open, setOpen] = useState<number | null>(null);
-  const items = cat === "All" ? gallery : gallery.filter((g) => g.tag === cat);
-
-  const next = () => setOpen((i) => (i === null ? null : (i + 1) % items.length));
-  const prev = () => setOpen((i) => (i === null ? null : (i - 1 + items.length) % items.length));
+  const items = useMemo(
+    () => (cat === "All" ? gallery : gallery.filter((g) => g.tag === cat)),
+    [cat],
+  );
+  const lbImages: LightboxImage[] = useMemo(
+    () => items.map((g) => ({ src: g.src, alt: g.label, caption: g.label, meta: g.tag })),
+    [items],
+  );
 
   return (
     <div className="bg-paper">
-      {/* Banner — typography only, no image */}
-      <section className="container-x pt-[140px] pb-12 lg:pt-[180px] lg:pb-16">
+      <section className="container-x pt-[110px] pb-8 lg:pt-[140px] lg:pb-12">
         <div className="text-[11px] uppercase tracking-[0.22em] text-muted-ink">/ Gallery</div>
-        <div className="mt-6 grid gap-8 lg:grid-cols-[1.4fr_1fr] lg:items-end lg:gap-16">
-          <h1 className="font-display text-[clamp(56px,8vw,128px)] leading-[0.9] tracking-[-0.04em]">
+        <div className="mt-4 grid gap-6 lg:grid-cols-[1.4fr_1fr] lg:items-end lg:gap-12">
+          <h1 className="font-display text-[clamp(40px,6vw,88px)] leading-[0.95] tracking-[-0.04em]">
             <MaskedText>The work,</MaskedText>{" "}
             <MaskedText><em className="italic gradient-text">in frames.</em></MaskedText>
           </h1>
-          <FadeUp delay={0.2} className="max-w-md text-[16px] leading-[1.65] text-muted-ink">
+          <FadeUp delay={0.2} className="max-w-md text-[15px] leading-[1.6] text-muted-ink">
             Unstaged site photography across {gallery.length}+ frames — industrial, commercial, residential, steel and live sites.
           </FadeUp>
         </div>
 
-        <div className="mt-12 flex flex-wrap gap-2">
+        <div className="mt-8 flex flex-wrap gap-2">
           {cats.map((c) => (
             <button
               key={c}
               onClick={() => setCat(c)}
-              className={"h-10 rounded-full border px-4 text-sm font-medium transition-all " + (cat === c ? "border-ink bg-ink text-white" : "border-line bg-paper hover:border-ink/50")}
+              className={"h-9 rounded-full border px-4 text-sm font-medium transition-all " + (cat === c ? "border-ink bg-ink text-white" : "border-line bg-paper hover:border-ink/50")}
             >
               {c}
             </button>
@@ -82,20 +85,20 @@ function GalleryPage() {
         </div>
       </section>
 
-      {/* Pinterest-style broken-grid masonry via CSS columns */}
-      <section className="container-x pb-32">
-        <div className="columns-1 gap-5 sm:columns-2 lg:columns-3 xl:columns-4 [&>*]:mb-5 [&>*]:break-inside-avoid">
+      <section className="container-x pb-20">
+        <div className="columns-1 gap-4 sm:columns-2 lg:columns-3 xl:columns-4 [&>*]:mb-4 [&>*]:break-inside-avoid">
           <AnimatePresence>
             {items.map((g, i) => (
               <motion.button
                 key={g.src + i + cat}
                 layout
-                initial={{ opacity: 0, y: 30 }}
+                initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0 }}
-                transition={{ duration: 0.6, delay: (i % 8) * 0.04 }}
+                transition={{ duration: 0.5, delay: (i % 8) * 0.03 }}
                 onClick={() => setOpen(i)}
-                className={"group relative block w-full overflow-hidden rounded-[20px] " + g.ratio}
+                className={"group relative block w-full overflow-hidden rounded-2xl " + g.ratio}
+                aria-label={`Open: ${g.label}`}
               >
                 <img src={g.src} alt={g.label} loading="lazy" className="h-full w-full object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-105" />
                 <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
@@ -109,40 +112,12 @@ function GalleryPage() {
         </div>
       </section>
 
-      {/* Lightbox */}
-      <AnimatePresence>
-        {open !== null && items[open] && (
-          <motion.div
-            initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[80] grid place-items-center bg-ink/95 p-4 backdrop-blur-xl"
-            onClick={() => setOpen(null)}
-            onKeyDown={(e) => { if (e.key === "ArrowRight") next(); if (e.key === "ArrowLeft") prev(); if (e.key === "Escape") setOpen(null); }}
-            tabIndex={0}
-          >
-            <button onClick={(e) => { e.stopPropagation(); setOpen(null); }} className="absolute right-6 top-6 grid h-12 w-12 place-items-center rounded-full border border-white/20 text-white" aria-label="Close">
-              <X className="h-5 w-5" />
-            </button>
-            <button onClick={(e) => { e.stopPropagation(); prev(); }} className="absolute left-6 top-1/2 hidden -translate-y-1/2 md:grid h-12 w-12 place-items-center rounded-full border border-white/20 text-white" aria-label="Previous">
-              <ChevronLeft className="h-5 w-5" />
-            </button>
-            <button onClick={(e) => { e.stopPropagation(); next(); }} className="absolute right-6 top-1/2 hidden -translate-y-1/2 md:grid h-12 w-12 place-items-center rounded-full border border-white/20 text-white" aria-label="Next">
-              <ChevronRight className="h-5 w-5" />
-            </button>
-            <motion.figure
-              key={open}
-              initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }}
-              transition={{ duration: 0.4 }}
-              className="relative max-h-[88vh] max-w-6xl"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <img src={items[open].src} alt={items[open].label} className="max-h-[78vh] w-auto rounded-[20px] object-contain" />
-              <figcaption className="mt-4 text-center text-sm text-white/70">
-                <span className="text-white">{items[open].label}</span> · {open + 1} / {items.length}
-              </figcaption>
-            </motion.figure>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      <Lightbox
+        images={lbImages}
+        index={open}
+        onIndexChange={setOpen}
+        onClose={() => setOpen(null)}
+      />
     </div>
   );
 }
