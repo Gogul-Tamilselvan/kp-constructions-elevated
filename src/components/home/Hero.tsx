@@ -54,7 +54,7 @@ export function Hero() {
           </FadeUp>
 
           <FadeUp delay={0.55} className="mt-9 flex flex-wrap items-center gap-3">
-            <a href="#contact" className="group inline-flex h-14 items-center gap-2 rounded-full bg-ink pl-7 pr-2 text-[15px] font-medium text-white transition-colors hover:bg-ink-2">
+            <a href="/contact" className="group inline-flex h-14 items-center gap-2 rounded-full bg-ink pl-7 pr-2 text-[15px] font-medium text-white transition-colors hover:bg-ink-2">
               Start a project
               <span className="grid h-10 w-10 place-items-center rounded-full bg-gradient-to-br from-blue to-green text-white transition-transform duration-500 group-hover:rotate-45">
                 <ArrowUpRight className="h-5 w-5" />
@@ -108,7 +108,7 @@ export function Hero() {
                   <div className="font-display text-xl leading-tight">Talk to an engineer</div>
                 </div>
               </div>
-              <a href="#contact" className="mt-4 inline-flex w-full items-center justify-between rounded-full bg-ink px-4 py-2.5 text-sm text-white">
+              <a href="/contact" className="mt-4 inline-flex w-full items-center justify-between rounded-full bg-ink px-4 py-2.5 text-sm text-white">
                 Book a 30-min call <ArrowUpRight className="h-4 w-4" />
               </a>
             </motion.div>

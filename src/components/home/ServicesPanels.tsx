@@ -18,7 +18,7 @@ export function ServicesPanels() {
               <MaskedText><em className="italic text-white/60">One standard of work.</em></MaskedText>
             </h2>
           </div>
-          <a href="#contact" className="inline-flex items-center gap-2 text-sm text-white/70 hover:text-white">
+          <a href="/contact" className="inline-flex items-center gap-2 text-sm text-white/70 hover:text-white">
             Brief us on yours <ArrowUpRight className="h-4 w-4" />
           </a>
         </div>
