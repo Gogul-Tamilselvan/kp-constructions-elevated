@@ -1,59 +1,134 @@
-import { motion } from "motion/react";
+import { motion, useMotionValue, useSpring, useTransform, useScroll } from "motion/react";
+import { useEffect } from "react";
 
 /**
- * Global ambient background — sits fixed behind every page.
- * Layers: soft tinted base, blueprint grid (masked), drifting gradient orbs,
- * faint diagonal scan lines, and SVG noise.
+ * Global ambient background — fixed behind every page.
+ * Cursor parallax on orbs, scroll parallax on grid + scanlines, plus drifting motion.
  */
 export function AmbientBackground() {
+  const mx = useMotionValue(0);
+  const my = useMotionValue(0);
+  const sx = useSpring(mx, { stiffness: 40, damping: 20, mass: 0.6 });
+  const sy = useSpring(my, { stiffness: 40, damping: 20, mass: 0.6 });
+
+  // Per-layer cursor offsets (pixels)
+  const o1x = useTransform(sx, [-1, 1], [-40, 40]);
+  const o1y = useTransform(sy, [-1, 1], [-30, 30]);
+  const o2x = useTransform(sx, [-1, 1], [50, -50]);
+  const o2y = useTransform(sy, [-1, 1], [35, -35]);
+  const o3x = useTransform(sx, [-1, 1], [-25, 25]);
+  const o3y = useTransform(sy, [-1, 1], [20, -20]);
+  const gridX = useTransform(sx, [-1, 1], [-12, 12]);
+  const gridY = useTransform(sy, [-1, 1], [-10, 10]);
+
+  // Scroll parallax — moves grid + scanlines vertically as you scroll
+  const { scrollY } = useScroll();
+  const gridScroll = useTransform(scrollY, [0, 2000], [0, -180]);
+  const scanScroll = useTransform(scrollY, [0, 2000], [0, 120]);
+
+  useEffect(() => {
+    const onMove = (e: MouseEvent) => {
+      mx.set((e.clientX / window.innerWidth) * 2 - 1);
+      my.set((e.clientY / window.innerHeight) * 2 - 1);
+    };
+    window.addEventListener("mousemove", onMove);
+    return () => window.removeEventListener("mousemove", onMove);
+  }, [mx, my]);
+
   return (
     <div aria-hidden className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
       {/* Base wash */}
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,#f4f8fd_0%,#ffffff_45%,#fbfdf6_100%)]" />
 
-      {/* Blueprint grid, radial-masked so edges fade */}
-      <div className="absolute inset-0 blueprint-bg opacity-[0.55] [mask-image:radial-gradient(ellipse_60%_55%_at_50%_40%,black_40%,transparent_85%)]" />
-
-      {/* Diagonal hairlines */}
-      <div
-        className="absolute inset-0 opacity-[0.05]"
-        style={{
-          backgroundImage:
-            "repeating-linear-gradient(135deg, #111827 0 1px, transparent 1px 14px)",
-        }}
+      {/* Blueprint grid — scroll + cursor parallax, radial-masked */}
+      <motion.div
+        style={{ x: gridX, y: useTransform([gridY, gridScroll], ([a, b]: number[]) => a + b) }}
+        className="absolute -inset-[10%] blueprint-bg opacity-[0.55] [mask-image:radial-gradient(ellipse_60%_55%_at_50%_40%,black_40%,transparent_85%)]"
       />
 
-      {/* Drifting brand orbs */}
+      {/* Diagonal hairlines — slow scroll drift */}
       <motion.div
-        initial={{ x: -60, y: -40 }}
-        animate={{ x: [-60, 40, -60], y: [-40, 30, -40] }}
-        transition={{ duration: 28, repeat: Infinity, ease: "easeInOut" }}
+        style={{ y: scanScroll }}
+        className="absolute -inset-[10%] opacity-[0.05]"
+      >
+        <div
+          className="h-full w-full"
+          style={{
+            backgroundImage:
+              "repeating-linear-gradient(135deg, #111827 0 1px, transparent 1px 14px)",
+          }}
+        />
+      </motion.div>
+
+      {/* Drifting brand orbs — cursor-reactive */}
+      <motion.div
+        style={{ x: o1x, y: o1y }}
+        animate={{ scale: [1, 1.08, 1] }}
+        transition={{ duration: 18, repeat: Infinity, ease: "easeInOut" }}
         className="absolute -left-[10%] top-[8%] h-[520px] w-[520px] rounded-full blur-[140px]"
-        style={{
-          background:
-            "radial-gradient(circle at 35% 35%, rgba(35,135,219,0.32), transparent 65%)",
-        }}
-      />
+      >
+        <div
+          className="h-full w-full rounded-full"
+          style={{
+            background:
+              "radial-gradient(circle at 35% 35%, rgba(35,135,219,0.34), transparent 65%)",
+          }}
+        />
+      </motion.div>
+
       <motion.div
-        initial={{ x: 40, y: 20 }}
-        animate={{ x: [40, -50, 40], y: [20, -30, 20] }}
-        transition={{ duration: 34, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute right-[-8%] top-[35%] h-[600px] w-[600px] rounded-full blur-[150px]"
-        style={{
-          background:
-            "radial-gradient(circle at 60% 40%, rgba(109,190,46,0.28), transparent 65%)",
-        }}
-      />
+        style={{ x: o2x, y: o2y }}
+        animate={{ scale: [1, 1.1, 1] }}
+        transition={{ duration: 22, repeat: Infinity, ease: "easeInOut" }}
+        className="absolute right-[-8%] top-[32%] h-[600px] w-[600px] rounded-full blur-[150px]"
+      >
+        <div
+          className="h-full w-full rounded-full"
+          style={{
+            background:
+              "radial-gradient(circle at 60% 40%, rgba(109,190,46,0.3), transparent 65%)",
+          }}
+        />
+      </motion.div>
+
       <motion.div
-        initial={{ x: 0, y: 0 }}
-        animate={{ x: [0, 60, 0], y: [0, -40, 0] }}
-        transition={{ duration: 40, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute left-[30%] bottom-[-10%] h-[560px] w-[560px] rounded-full blur-[160px]"
-        style={{
-          background:
-            "radial-gradient(circle at 50% 50%, rgba(35,135,219,0.22), rgba(109,190,46,0.18) 45%, transparent 70%)",
-        }}
-      />
+        style={{ x: o3x, y: o3y }}
+        animate={{ scale: [1, 1.06, 1] }}
+        transition={{ duration: 26, repeat: Infinity, ease: "easeInOut" }}
+        className="absolute left-[28%] bottom-[-10%] h-[560px] w-[560px] rounded-full blur-[160px]"
+      >
+        <div
+          className="h-full w-full rounded-full"
+          style={{
+            background:
+              "radial-gradient(circle at 50% 50%, rgba(35,135,219,0.22), rgba(109,190,46,0.18) 45%, transparent 70%)",
+          }}
+        />
+      </motion.div>
+
+      {/* Floating dot constellation */}
+      <svg className="absolute inset-0 h-full w-full opacity-[0.18]" aria-hidden>
+        <defs>
+          <pattern id="dots" width="44" height="44" patternUnits="userSpaceOnUse">
+            <circle cx="1.2" cy="1.2" r="1.2" fill="#2387db" />
+          </pattern>
+          <mask id="dotsMask">
+            <rect width="100%" height="100%" fill="url(#dots)" />
+          </mask>
+        </defs>
+        <rect
+          width="100%"
+          height="100%"
+          fill="black"
+          mask="url(#dotsMask)"
+          style={{
+            maskImage:
+              "radial-gradient(ellipse 50% 40% at 80% 20%, black 30%, transparent 75%)",
+            WebkitMaskImage:
+              "radial-gradient(ellipse 50% 40% at 80% 20%, black 30%, transparent 75%)",
+          }}
+        />
+      </svg>
 
       {/* SVG noise grain */}
       <div
@@ -64,9 +139,9 @@ export function AmbientBackground() {
         }}
       />
 
-      {/* Top + bottom vignettes for content legibility */}
-      <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-white/80 to-transparent" />
-      <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-white/70 to-transparent" />
+      {/* Vignettes for legibility */}
+      <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-white/70 to-transparent" />
+      <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-white/60 to-transparent" />
     </div>
   );
 }

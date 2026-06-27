@@ -59,7 +59,7 @@ function GalleryPage() {
   );
 
   return (
-    <div className="bg-paper">
+    <div className="">
       <section className="container-x pt-[110px] pb-8 lg:pt-[140px] lg:pb-12">
         <div className="text-[11px] uppercase tracking-[0.22em] text-muted-ink">/ Gallery</div>
         <div className="mt-4 grid gap-6 lg:grid-cols-[1.4fr_1fr] lg:items-end lg:gap-12">

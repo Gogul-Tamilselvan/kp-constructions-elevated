@@ -29,7 +29,7 @@ const milestones = [
 
 function AboutPage() {
   return (
-    <article className="bg-paper">
+    <article className="">
       {/* Editorial cover: huge type, no hero image */}
       <section className="container-x relative pt-[160px] pb-24 lg:pt-[200px] lg:pb-32">
         <div className="grid gap-10 lg:grid-cols-[1fr_320px] lg:gap-20">
