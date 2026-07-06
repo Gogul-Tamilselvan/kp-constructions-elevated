@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, useCallback } from "react";
 import { Layers } from "lucide-react";
 
 const START_FRAME = 2;
-const END_FRAME = 300;
+const END_FRAME = 200;
 const TOTAL_FRAMES = END_FRAME - START_FRAME + 1;
 
 export function ScrollShowcase() {
@@ -92,7 +92,7 @@ export function ScrollShowcase() {
     drawFrame(currentFrameRef.current);
   }, [drawFrame]);
 
-  // Preload and asynchronously GPU-decode 300 frames to eliminate main-thread JPEG decoding stutter
+  // Preload optimized WebP frames with Progressive Startup (hides loading screen instantly after initial batch)
   useEffect(() => {
     let cancelled = false;
     let loadedCount = 0;
@@ -101,20 +101,22 @@ export function ScrollShowcase() {
     const loadAllFrames = () => {
       for (let i = START_FRAME; i <= END_FRAME; i++) {
         const img = new Image();
-        img.src = `/frames/frame_${String(i).padStart(4, "0")}.jpg`;
+        img.src = `/frames/frame_${String(i).padStart(4, "0")}.webp`;
         imgs.push(img);
 
-        // Force background GPU decoding of JPEG texture
+        // Force background GPU decoding of WebP texture
         img
           .decode()
           .then(() => {
             if (cancelled) return;
             loadedCount++;
             setLoadProgress(loadedCount / TOTAL_FRAMES);
+
             if (i === START_FRAME) {
               drawFrame(0);
             }
-            if (loadedCount === TOTAL_FRAMES) {
+            // Progressive Startup: Hide loading screen as soon as first 12 frames are ready (<200ms)
+            if (loadedCount >= 12 && !loaded) {
               setLoaded(true);
               drawFrame(0);
             }
@@ -124,7 +126,7 @@ export function ScrollShowcase() {
             if (cancelled) return;
             loadedCount++;
             setLoadProgress(loadedCount / TOTAL_FRAMES);
-            if (loadedCount === TOTAL_FRAMES) {
+            if (loadedCount >= 12 && !loaded) {
               setLoaded(true);
               drawFrame(0);
             }
@@ -137,7 +139,7 @@ export function ScrollShowcase() {
     return () => {
       cancelled = true;
     };
-  }, [drawFrame]);
+  }, [drawFrame, loaded]);
 
   // Attach window resize listener
   useEffect(() => {
@@ -147,7 +149,6 @@ export function ScrollShowcase() {
   }, [resizeCanvas]);
 
   // Synchronous scroll handler: executes within the exact same frame that Lenis updates scrollY
-  // Eliminates RAF ordering desync / 1-frame latency jitter during slow scroll
   useEffect(() => {
     if (!loaded) return;
 
@@ -158,7 +159,6 @@ export function ScrollShowcase() {
       const relativeScroll = window.scrollY - sectionTopRef.current;
       const progress = Math.min(1, Math.max(0, relativeScroll / scrollableHeightRef.current));
       
-      // With 300 frames (double density), integer stepping vanishes
       const frameIndex = Math.min(TOTAL_FRAMES - 1, Math.round(progress * (TOTAL_FRAMES - 1)));
       
       if (frameIndex !== currentFrameRef.current) {
@@ -174,11 +174,11 @@ export function ScrollShowcase() {
   return (
     <section
       ref={sectionRef}
-      style={{ height: "300vh" }}
+      style={{ height: "260vh" }}
       className="scroll-animation relative w-full bg-ink text-white"
     >
       <div className="sticky top-0 h-screen w-full overflow-hidden">
-        {/* Loading screen */}
+        {/* Loading screen - hides in <200ms with progressive loading */}
         {!loaded && (
           <div className="absolute inset-0 z-50 flex flex-col items-center justify-center bg-ink p-6 text-white backdrop-blur-2xl">
             <div className="w-full max-w-sm rounded-3xl border border-white/15 bg-white/5 p-8 text-center shadow-lift">

@@ -15,5 +15,8 @@ export default defineConfig({
   // Override Nitro preset from default "cloudflare" to "vercel" for Vercel deployment
   nitro: {
     preset: "vercel",
+    routeRules: {
+      "/frames/**": { headers: { "cache-control": "public, max-age=31536000, immutable" } },
+    },
   },
 });
