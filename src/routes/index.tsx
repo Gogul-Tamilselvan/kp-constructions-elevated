@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Hero } from "@/components/home/Hero";
 import { Marquee } from "@/components/home/Marquee";
+import { ScrollShowcase } from "@/components/home/ScrollShowcase";
 import { WhyBento } from "@/components/home/WhyBento";
 import { ServicesPanels } from "@/components/home/ServicesPanels";
 import { WorkProcess } from "@/components/home/WorkProcess";
@@ -28,7 +28,7 @@ export const Route = createFileRoute("/")({
 function HomePage() {
   return (
     <>
-      <Hero />
+      <ScrollShowcase />
       <Marquee />
       <WhyBento />
       <ServicesPanels />
