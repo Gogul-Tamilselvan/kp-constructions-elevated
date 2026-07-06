@@ -74,8 +74,8 @@ export function ScrollShowcase() {
     sectionTopRef.current = rect.top + window.scrollY;
     scrollableHeightRef.current = Math.max(1, section.offsetHeight - window.innerHeight);
 
-    // Cap DPR at 1.5 to prevent massive GPU texture scaling overhead on 3x retina displays
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    // Use full hardware devicePixelRatio for crisp, high-definition rendering on all displays
+    const dpr = window.devicePixelRatio || 1;
     const cw = window.innerWidth;
     const ch = window.innerHeight;
 
