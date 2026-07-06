@@ -92,54 +92,44 @@ export function ScrollShowcase() {
     drawFrame(currentFrameRef.current);
   }, [drawFrame]);
 
-  // Preload optimized WebP frames with Progressive Startup (hides loading screen instantly after initial batch)
+  // Preload optimized WebP frames with Progressive Startup using rock-solid DOM onload events
   useEffect(() => {
     let cancelled = false;
     let loadedCount = 0;
     const imgs: HTMLImageElement[] = [];
 
-    const loadAllFrames = () => {
-      for (let i = START_FRAME; i <= END_FRAME; i++) {
-        const img = new Image();
-        img.src = `/frames/frame_${String(i).padStart(4, "0")}.webp`;
-        imgs.push(img);
+    for (let i = START_FRAME; i <= END_FRAME; i++) {
+      const img = new Image();
+      img.src = `/frames/frame_${String(i).padStart(4, "0")}.webp`;
+      imgs.push(img);
 
-        // Force background GPU decoding of WebP texture
-        img
-          .decode()
-          .then(() => {
-            if (cancelled) return;
-            loadedCount++;
-            setLoadProgress(loadedCount / TOTAL_FRAMES);
+      const handleLoad = () => {
+        if (cancelled) return;
+        loadedCount++;
+        setLoadProgress(loadedCount / TOTAL_FRAMES);
 
-            if (i === START_FRAME) {
-              drawFrame(0);
-            }
-            // Progressive Startup: Hide loading screen as soon as first 12 frames are ready (<200ms)
-            if (loadedCount >= 12 && !loaded) {
-              setLoaded(true);
-              drawFrame(0);
-            }
-          })
-          .catch(() => {
-            // Fallback for older browser engines
-            if (cancelled) return;
-            loadedCount++;
-            setLoadProgress(loadedCount / TOTAL_FRAMES);
-            if (loadedCount >= 12 && !loaded) {
-              setLoaded(true);
-              drawFrame(0);
-            }
-          });
-      }
-      framesRef.current = imgs;
-    };
+        // Asynchronously GPU-decode in background without blocking progress
+        img.decode().catch(() => {});
 
-    loadAllFrames();
+        if (i === START_FRAME) {
+          drawFrame(0);
+        }
+        // Progressive Startup: Hide loading screen as soon as first 12 frames are ready (<200ms)
+        if (loadedCount >= 12) {
+          setLoaded(true);
+          drawFrame(0);
+        }
+      };
+
+      img.onload = handleLoad;
+      img.onerror = handleLoad; // Prevent network hiccups from freezing progress at 0%
+    }
+    framesRef.current = imgs;
+
     return () => {
       cancelled = true;
     };
-  }, [drawFrame, loaded]);
+  }, [drawFrame]);
 
   // Attach window resize listener
   useEffect(() => {
