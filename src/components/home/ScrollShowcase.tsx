@@ -3,13 +3,16 @@
 import { useEffect, useRef, useState, useCallback } from "react";
 import { Layers } from "lucide-react";
 
-const START_FRAME = 2;
-const END_FRAME = 200;
-const TOTAL_FRAMES = END_FRAME - START_FRAME + 1;
+interface ScrollShowcaseProps {
+  frameCount: number;
+  frameFolder: string;
+  showTitleOnStart?: boolean;
+}
 
-export function ScrollShowcase() {
+export function ScrollShowcase({ frameCount, frameFolder, showTitleOnStart }: ScrollShowcaseProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const titleRef = useRef<HTMLDivElement>(null);
   const framesRef = useRef<HTMLImageElement[]>([]);
   const currentFrameRef = useRef(0);
 
@@ -98,20 +101,20 @@ export function ScrollShowcase() {
     let loadedCount = 0;
     const imgs: HTMLImageElement[] = [];
 
-    for (let i = START_FRAME; i <= END_FRAME; i++) {
+    for (let i = 1; i <= frameCount; i++) {
       const img = new Image();
-      img.src = `/frames/frame_${String(i).padStart(4, "0")}.webp`;
+      img.src = `/${frameFolder}/frame_${String(i).padStart(4, "0")}.jpg`;
       imgs.push(img);
 
       const handleLoad = () => {
         if (cancelled) return;
         loadedCount++;
-        setLoadProgress(loadedCount / TOTAL_FRAMES);
+        setLoadProgress(loadedCount / frameCount);
 
         // Asynchronously GPU-decode in background without blocking progress
         img.decode().catch(() => {});
 
-        if (i === START_FRAME) {
+        if (i === 1) {
           drawFrame(0);
         }
         // Progressive Startup: Hide loading screen as soon as first 12 frames are ready (<200ms)
@@ -129,7 +132,7 @@ export function ScrollShowcase() {
     return () => {
       cancelled = true;
     };
-  }, [drawFrame]);
+  }, [drawFrame, frameCount, frameFolder]);
 
   // Attach window resize listener
   useEffect(() => {
@@ -138,33 +141,50 @@ export function ScrollShowcase() {
     return () => window.removeEventListener("resize", resizeCanvas);
   }, [resizeCanvas]);
 
-  // Synchronous scroll handler: executes within the exact same frame that Lenis updates scrollY
   useEffect(() => {
     if (!loaded) return;
 
-    const handleScroll = () => {
-      const section = sectionRef.current;
-      if (!section) return;
+    let ticking = false;
 
-      const relativeScroll = window.scrollY - sectionTopRef.current;
-      const progress = Math.min(1, Math.max(0, relativeScroll / scrollableHeightRef.current));
-      
-      const frameIndex = Math.min(TOTAL_FRAMES - 1, Math.round(progress * (TOTAL_FRAMES - 1)));
-      
-      if (frameIndex !== currentFrameRef.current) {
-        drawFrame(frameIndex);
+    const handleScroll = () => {
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          const section = sectionRef.current;
+          if (section) {
+            const relativeScroll = window.scrollY - sectionTopRef.current;
+            const progress = Math.min(1, Math.max(0, relativeScroll / scrollableHeightRef.current));
+            
+            const frameIndex = Math.min(frameCount - 1, Math.round(progress * (frameCount - 1)));
+            
+            if (frameIndex !== currentFrameRef.current) {
+              drawFrame(frameIndex);
+            }
+            
+            if (showTitleOnStart && titleRef.current) {
+              if (frameIndex <= 10) {
+                titleRef.current.style.opacity = "1";
+                titleRef.current.style.transform = "scale(1)";
+              } else {
+                titleRef.current.style.opacity = "0";
+                titleRef.current.style.transform = "scale(0.95)";
+              }
+            }
+          }
+          ticking = false;
+        });
+        ticking = true;
       }
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
     handleScroll(); // Initial evaluation
     return () => window.removeEventListener("scroll", handleScroll);
-  }, [loaded, drawFrame]);
+  }, [loaded, drawFrame, frameCount, showTitleOnStart]);
 
   return (
     <section
       ref={sectionRef}
-      style={{ height: "260vh" }}
+      style={{ height: "400vh" }}
       className="scroll-animation relative w-full bg-ink text-white"
     >
       <div className="sticky top-0 h-screen w-full overflow-hidden">
@@ -199,6 +219,18 @@ export function ScrollShowcase() {
           ref={canvasRef}
           className="h-full w-full object-cover"
         />
+
+        {/* Optional Title overlay */}
+        {showTitleOnStart && (
+          <div 
+            ref={titleRef} 
+            className="absolute inset-0 z-40 flex items-center justify-center transition-all duration-700 ease-out pointer-events-none"
+          >
+            <h1 className="font-display text-display-1 md:text-[100px] lg:text-[140px] tracking-tight text-white drop-shadow-2xl">
+              KP CONSTRUCTIONS
+            </h1>
+          </div>
+        )}
       </div>
     </section>
   );

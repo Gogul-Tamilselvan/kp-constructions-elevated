@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useState, useEffect } from "react";
 import { Marquee } from "@/components/home/Marquee";
 import { ScrollShowcase } from "@/components/home/ScrollShowcase";
 import { WhyBento } from "@/components/home/WhyBento";
@@ -9,6 +10,22 @@ import { OngoingProjects } from "@/components/home/OngoingProjects";
 import { Testimonials } from "@/components/home/Testimonials";
 import { FAQ } from "@/components/home/FAQ";
 import { ContactCTA } from "@/components/home/ContactCTA";
+
+function useMediaQuery(query: string) {
+  const [matches, setMatches] = useState(() => {
+    if (typeof window !== "undefined") return window.matchMedia(query).matches;
+    return false;
+  });
+
+  useEffect(() => {
+    const media = window.matchMedia(query);
+    const listener = () => setMatches(media.matches);
+    media.addEventListener("change", listener);
+    return () => media.removeEventListener("change", listener);
+  }, [query]);
+
+  return matches;
+}
 
 
 export const Route = createFileRoute("/")({
@@ -26,9 +43,15 @@ export const Route = createFileRoute("/")({
 });
 
 function HomePage() {
+  const isDesktop = useMediaQuery("(min-width: 1024px)");
+
   return (
     <>
-      <ScrollShowcase />
+      {isDesktop ? (
+        <ScrollShowcase frameFolder="frames" frameCount={127} showTitleOnStart={true} />
+      ) : (
+        <ScrollShowcase frameFolder="frames-mobile" frameCount={146} />
+      )}
       <Marquee />
       <WhyBento />
       <ServicesPanels />
