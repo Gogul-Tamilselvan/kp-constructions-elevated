@@ -50,7 +50,7 @@ function HomePage() {
       {isDesktop ? (
         <ScrollShowcase frameFolder="frames" frameCount={127} showTitleOnStart={true} />
       ) : (
-        <ScrollShowcase frameFolder="frames-mobile" frameCount={146} />
+        <ScrollShowcase frameFolder="frames-mobile" frameCount={146} showTitleOnStart={true} titleHideFrameIndex={5} />
       )}
       <Marquee />
       <WhyBento />

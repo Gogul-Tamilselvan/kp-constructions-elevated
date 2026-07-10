@@ -7,14 +7,18 @@ interface ScrollShowcaseProps {
   frameCount: number;
   frameFolder: string;
   showTitleOnStart?: boolean;
+  titleHideFrameIndex?: number;
 }
 
-export function ScrollShowcase({ frameCount, frameFolder, showTitleOnStart }: ScrollShowcaseProps) {
+export function ScrollShowcase({ frameCount, frameFolder, showTitleOnStart, titleHideFrameIndex = 10 }: ScrollShowcaseProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const titleRef = useRef<HTMLDivElement>(null);
   const framesRef = useRef<HTMLImageElement[]>([]);
   const currentFrameRef = useRef(0);
+  const targetFrameRef = useRef(0);
+  const renderFrameRef = useRef(0);
+  const animationFrameId = useRef<number>();
 
   // Cached layout metrics to prevent layout thrashing (forced reflow) during scroll
   const sectionTopRef = useRef(0);
@@ -144,6 +148,30 @@ export function ScrollShowcase({ frameCount, frameFolder, showTitleOnStart }: Sc
   useEffect(() => {
     if (!loaded) return;
 
+    const renderLoop = () => {
+      const ease = 0.1; // Smoothness factor (lower is smoother, 0.1 is a good balance)
+      const diff = targetFrameRef.current - renderFrameRef.current;
+      
+      if (Math.abs(diff) > 0.05) {
+        renderFrameRef.current += diff * ease;
+        const frameToDraw = Math.round(renderFrameRef.current);
+        
+        if (frameToDraw !== currentFrameRef.current) {
+          drawFrame(frameToDraw);
+        }
+      } else if (renderFrameRef.current !== targetFrameRef.current) {
+        renderFrameRef.current = targetFrameRef.current;
+        const frameToDraw = Math.round(renderFrameRef.current);
+        if (frameToDraw !== currentFrameRef.current) {
+          drawFrame(frameToDraw);
+        }
+      }
+      
+      animationFrameId.current = requestAnimationFrame(renderLoop);
+    };
+
+    animationFrameId.current = requestAnimationFrame(renderLoop);
+
     let ticking = false;
 
     const handleScroll = () => {
@@ -154,14 +182,12 @@ export function ScrollShowcase({ frameCount, frameFolder, showTitleOnStart }: Sc
             const relativeScroll = window.scrollY - sectionTopRef.current;
             const progress = Math.min(1, Math.max(0, relativeScroll / scrollableHeightRef.current));
             
-            const frameIndex = Math.min(frameCount - 1, Math.round(progress * (frameCount - 1)));
-            
-            if (frameIndex !== currentFrameRef.current) {
-              drawFrame(frameIndex);
-            }
+            // Set the target frame smoothly instead of rounding immediately
+            const targetIndex = Math.min(frameCount - 1, Math.max(0, progress * (frameCount - 1)));
+            targetFrameRef.current = targetIndex;
             
             if (showTitleOnStart && titleRef.current) {
-              if (frameIndex <= 10) {
+              if (Math.round(targetIndex) <= titleHideFrameIndex) {
                 titleRef.current.style.opacity = "1";
                 titleRef.current.style.transform = "scale(1)";
               } else {
@@ -178,8 +204,13 @@ export function ScrollShowcase({ frameCount, frameFolder, showTitleOnStart }: Sc
 
     window.addEventListener("scroll", handleScroll, { passive: true });
     handleScroll(); // Initial evaluation
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, [loaded, drawFrame, frameCount, showTitleOnStart]);
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      if (animationFrameId.current) {
+        cancelAnimationFrame(animationFrameId.current);
+      }
+    };
+  }, [loaded, drawFrame, frameCount, showTitleOnStart, titleHideFrameIndex]);
 
   return (
     <section
