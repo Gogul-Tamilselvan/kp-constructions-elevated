@@ -1,7 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useQuery } from "@tanstack/react-query";
+import { supabase } from "@/integrations/supabase/client";
 import { motion } from "motion/react";
-import { ArrowUpRight, MapPin, Calendar, Hammer } from "lucide-react";
-import { ongoing } from "@/lib/content";
+import { ArrowUpRight, MapPin, Calendar, Hammer, Loader2 } from "lucide-react";
 import { MaskedText, FadeUp } from "@/components/motion/primitives";
 import proj1 from "@/assets/project-residential.jpg";
 import proj2 from "@/assets/project-hospital.jpg";
@@ -16,7 +17,6 @@ export const Route = createFileRoute("/projects/ongoing")({
       { name: "description", content: "Currently under construction by KP Constructions — live progress on residential, healthcare and hospital projects across Tamil Nadu." },
       { property: "og:title", content: "Ongoing Projects — KP Constructions" },
       { property: "og:description", content: "Live progress on KP Constructions sites — updated weekly." },
-      { property: "og:image", content: proj2 },
     ],
     links: [{ rel: "canonical", href: "/projects/ongoing" }],
   }),
@@ -55,6 +55,19 @@ function ProgressRing({ value }: { value: number }) {
 }
 
 function OngoingPage() {
+  const { data: ongoing, isLoading } = useQuery({
+    queryKey: ['ongoing-projects'],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from('projects')
+        .select('*')
+        .eq('status', 'ongoing')
+        .order('created_at', { ascending: false });
+      if (error) throw error;
+      return data || [];
+    }
+  });
+
   return (
     <section className="container-x py-14 lg:py-18">
       <FadeUp className="flex items-center gap-3 text-sm text-muted-ink">
@@ -65,12 +78,17 @@ function OngoingPage() {
         <MaskedText><em className="italic gradient-text">construction.</em></MaskedText>
       </h2>
 
-      <div className="mt-16 space-y-16 lg:space-y-0 lg:pb-32">
-        {ongoing.map((o, i) => {
+      <div className="mt-16 space-y-16 lg:space-y-0 lg:pb-32 relative">
+        {isLoading && (
+          <div className="absolute inset-0 flex justify-center pt-20 h-64 z-10">
+            <Loader2 className="w-8 h-8 animate-spin text-ink/50" />
+          </div>
+        )}
+        {ongoing?.map((o, i) => {
           const flip = i % 2 === 1;
           return (
             <motion.article
-              key={o.title + o.location}
+              key={o.id}
               initial={{ opacity: 0, y: 60 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-100px" }}
@@ -79,7 +97,7 @@ function OngoingPage() {
               style={{ top: `calc(100px + ${i * 20}px)` }} // Cascading top offset
             >
               <div className="relative overflow-hidden rounded-[24px] lg:rounded-[32px] shadow-sm">
-                <img src={images[i % images.length]} alt={o.title} className="h-[280px] sm:h-[320px] w-full object-cover lg:h-[480px]" loading="lazy" />
+                <img src={o.image_url || images[i % images.length]} alt={o.title} className="h-[280px] sm:h-[320px] w-full object-cover lg:h-[480px]" loading="lazy" />
                 <div className="absolute inset-0 bg-gradient-to-t from-ink/60 via-transparent to-transparent" />
                 <div className="absolute left-4 top-4 lg:left-6 lg:top-6 inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-3 py-1.5 text-[11px] uppercase tracking-[0.16em] text-white backdrop-blur">
                   <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-green" /> Active site
@@ -104,11 +122,11 @@ function OngoingPage() {
 
                 <div className="mt-8 lg:mt-10 flex flex-col sm:flex-row sm:items-center gap-6 lg:gap-8 border-t border-line pt-6 lg:pt-8">
                   <div className="flex shrink-0 justify-center sm:justify-start">
-                    <ProgressRing value={o.progress} />
+                    <ProgressRing value={o.progress || 0} />
                   </div>
                   <div className="flex-1 space-y-3 w-full">
-                    <Meta icon={Hammer} k="Built-up area" v={o.area} />
-                    <Meta icon={Calendar} k="Phase" v={o.progress > 60 ? "Finishing" : o.progress > 35 ? "Structure" : "Foundation"} />
+                    <Meta icon={Hammer} k="Built-up area" v={o.area || "—"} />
+                    <Meta icon={Calendar} k="Phase" v={(o.progress || 0) > 60 ? "Finishing" : (o.progress || 0) > 35 ? "Structure" : "Foundation"} />
                     <Meta icon={MapPin} k="Region" v="Tamil Nadu" />
                   </div>
                 </div>

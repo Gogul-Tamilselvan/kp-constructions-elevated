@@ -1,6 +1,7 @@
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
+@import "lenis/dist/lenis.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -161,16 +162,3 @@
   from { stroke-dashoffset: 1; }
   to   { stroke-dashoffset: 0; }
 }
-
-/* Scroll Animation Section Heights */
-@media (max-width: 1024px) {
-  .scroll-animation {
-    height: 260vh !important;
-  }
-}
-@media (max-width: 768px) {
-  .scroll-animation {
-    height: 220vh !important;
-  }
-}
-

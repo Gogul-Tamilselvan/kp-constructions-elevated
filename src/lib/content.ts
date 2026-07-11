@@ -1,9 +1,11 @@
 import projIndustrial from "@/assets/project-industrial.jpg";
+import projIndustrial2 from "@/assets/project-industrial-2.png";
+import projIndustrial3 from "@/assets/project-industrial-3.png";
 import projHospital from "@/assets/project-hospital.jpg";
 import projResidential from "@/assets/project-residential.jpg";
 import projLpg from "@/assets/project-lpg.jpg";
+import projLpg2 from "@/assets/project-lpg-2.png";
 import projFlooring from "@/assets/project-flooring.jpg";
-
 export const company = {
   name: "KP Constructions",
   established: "June 2021",
@@ -13,35 +15,35 @@ export const company = {
   hours: "Mon–Sat · 9:00–18:00",
   tagline: "Engineering tomorrow's infrastructure, today.",
   intro:
-    "KP Constructions is a multidisciplinary construction firm delivering precision-built residential, commercial, industrial and steel-structure projects across South India. Founded in 2021, we partner with clients who demand structural integrity, on-time delivery and uncompromised quality.",
+    "KP Constructions is a trusted construction company established in June 2021, delivering high-quality construction solutions across residential, commercial, and industrial sectors. We are committed to providing reliable, durable, and cost-effective construction services tailored to meet client requirements. With a strong focus on quality, safety, and timely project completion, KP Constructions has successfully completed multiple industrial, commercial, and infrastructure projects. Our experienced team ensures every project is executed with precision, professionalism, and excellence. At KP Constructions, we believe in building strong structures and long-term client relationships.",
 };
 
 export const services = [
   {
-    slug: "residential",
-    title: "Residential Construction",
-    short: "Homes engineered for permanence — designed to elevate daily life.",
-    benefits: ["Custom architecture", "Vaastu compliance", "30-year structural warranty"],
-    image: projResidential,
-  },
-  {
-    slug: "commercial",
-    title: "Commercial Construction",
-    short: "Offices, retail and hospitality buildings built around your business model.",
-    benefits: ["Fast-track delivery", "MEP coordinated", "BMS-ready infrastructure"],
-    image: projHospital,
-  },
-  {
     slug: "industrial",
     title: "Industrial Construction",
-    short: "Heavy-duty industrial facilities engineered for scale, safety and uptime.",
+    short: "We specialize in industrial building construction with a focus on strength, safety, and efficiency.",
     benefits: ["IS-code compliance", "Load-rated flooring", "Process-flow optimized"],
     image: projIndustrial,
   },
   {
+    slug: "commercial",
+    title: "Commercial Construction",
+    short: "We provide construction solutions for commercial buildings, offices, and business spaces with quality execution.",
+    benefits: ["Fast-track delivery", "MEP coordinated", "BMS-ready infrastructure"],
+    image: projHospital,
+  },
+  {
+    slug: "residential",
+    title: "Residential Construction",
+    short: "We build modern, durable, and well-planned residential spaces designed for comfort and long-term value.",
+    benefits: ["Custom architecture", "Vaastu compliance", "30-year structural warranty"],
+    image: projResidential,
+  },
+  {
     slug: "steel-structure",
     title: "Steel Structure Works",
-    short: "Pre-engineered and custom steel structures for spans of any ambition.",
+    short: "We deliver reliable steel structure solutions for industrial, commercial, and large-scale infrastructure projects.",
     benefits: ["PEB design-build", "Tekla detailed", "Galvanized finish"],
     image: projIndustrial,
   },
@@ -62,23 +64,23 @@ export const services = [
 ] as const;
 
 export const ongoing = [
-  { title: "Residential Apartment G+3", location: "Trichy", area: "—", progress: 62, type: "Residential" },
-  { title: "Multi-Specialty Hospital", location: "Trichy", area: "150,000 sqft", progress: 38, type: "Healthcare" },
-  { title: "Hospital Block", location: "Chidambaram", area: "20,000 sqft", progress: 71, type: "Healthcare" },
+  { title: "Residential Apartment (G+3)", location: "Trichy", area: "—", progress: 62, type: "Residential" },
+  { title: "Hospital Project", location: "Trichy", area: "150,000 sqft", progress: 38, type: "Healthcare" },
+  { title: "Hospital Project", location: "Chidambaram", area: "20,000 sqft", progress: 71, type: "Healthcare" },
 ] as const;
 
 export const completed = [
   { title: "Industrial Building", location: "Siruganur", area: "5 Acre", year: "2024", type: "Industrial", image: projIndustrial },
-  { title: "Industrial Building", location: "Thuvakudi", area: "2 Acre", year: "2023", type: "Industrial", image: projIndustrial },
-  { title: "Industrial Building", location: "Gangaikontan", area: "3 Acre", year: "2023", type: "Industrial", image: projIndustrial },
+  { title: "Industrial Building", location: "Thuvakudi", area: "2 Acre", year: "2023", type: "Industrial", image: projIndustrial2 },
+  { title: "Industrial Building", location: "Gangaikontan", area: "3 Acre", year: "2023", type: "Industrial", image: projIndustrial3 },
   { title: "LPG Bunk", location: "Trichy", area: "Site Works", year: "2023", type: "Infrastructure", image: projLpg },
-  { title: "LPG Bunk", location: "Devakottai", area: "Site Works", year: "2022", type: "Infrastructure", image: projLpg },
-  { title: "Industrial Flooring", location: "Suriyan Mark, Trichy", area: "Full Plant", year: "2022", type: "Specialty", image: projFlooring },
+  { title: "LPG Bunk", location: "Devakottai", area: "Site Works", year: "2022", type: "Infrastructure", image: projLpg2 },
+  { title: "Industrial Flooring Work", location: "Suriyan Mark Company, Trichy", area: "Full Plant", year: "2022", type: "Specialty", image: projFlooring },
 ] as const;
 
 export const clients = [
-  "KR Fuels", "KR Gases Pvt. Ltd.", "SR Craft", "Lasan Healthcare", "KP Transports",
-  "Suriyan Mark", "Saranathan College of Engineering", "Dr. Vasudevan Hospital",
+  "KR Fuels", "KR Gases Private Limited", "SR Craft", "Lasan Healthcare Private Limited", "KP Transports",
+  "Suriyan Mark", "Saranathan College of Engineering, Trichy", "Dr. Vasudevan Hospital, Chidambaram",
 ];
 
 export const reasons = [

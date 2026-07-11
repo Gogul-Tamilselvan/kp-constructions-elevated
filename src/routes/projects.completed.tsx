@@ -1,8 +1,9 @@
 import { useMemo, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
+import { useQuery } from "@tanstack/react-query";
+import { supabase } from "@/integrations/supabase/client";
 import { motion, AnimatePresence } from "motion/react";
-import { MapPin, Calendar, Hammer } from "lucide-react";
-import { completed } from "@/lib/content";
+import { MapPin, Calendar, Hammer, Loader2 } from "lucide-react";
 import { MaskedText, FadeUp } from "@/components/motion/primitives";
 
 const categories = ["All", "Industrial", "Infrastructure", "Specialty"] as const;
@@ -14,7 +15,6 @@ export const Route = createFileRoute("/projects/completed")({
       { name: "description", content: "Delivered industrial campuses, infrastructure and specialty builds by KP Constructions across Trichy, Thuvakudi, Devakottai and more." },
       { property: "og:title", content: "Completed Projects — KP Constructions" },
       { property: "og:description", content: "Selected portfolio of completed industrial, infrastructure and specialty builds." },
-      { property: "og:image", content: completed[0].image },
     ],
     links: [{ rel: "canonical", href: "/projects/completed" }],
   }),
@@ -23,9 +23,26 @@ export const Route = createFileRoute("/projects/completed")({
 
 function CompletedPage() {
   const [cat, setCat] = useState<(typeof categories)[number]>("All");
+  
+  const { data: fetchedProjects, isLoading } = useQuery({
+    queryKey: ['completed-projects'],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from('projects')
+        .select('*')
+        .eq('status', 'completed')
+        .order('created_at', { ascending: false });
+      if (error) throw error;
+      return data || [];
+    }
+  });
+
   const items = useMemo(
-    () => (cat === "All" ? completed : completed.filter((c) => c.type === cat)),
-    [cat],
+    () => {
+      if (!fetchedProjects) return [];
+      return cat === "All" ? fetchedProjects : fetchedProjects.filter((c) => c.type === cat);
+    },
+    [cat, fetchedProjects],
   );
 
   return (
@@ -44,13 +61,18 @@ function CompletedPage() {
         </FadeUp>
       </div>
 
-      <div className="mt-16 space-y-16 lg:space-y-0 lg:pb-32">
+      <div className="mt-16 space-y-16 lg:space-y-0 lg:pb-32 relative">
+        {isLoading && (
+          <div className="absolute inset-0 flex justify-center pt-20 h-64 z-10">
+            <Loader2 className="w-8 h-8 animate-spin text-ink/50" />
+          </div>
+        )}
         <AnimatePresence mode="popLayout">
           {items.map((p, i) => {
             const flip = i % 2 === 1;
             return (
               <motion.article
-                key={p.title + p.location + i}
+                key={p.id}
                 layout
                 initial={{ opacity: 0, y: 60 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -60,7 +82,7 @@ function CompletedPage() {
                 style={{ top: `calc(100px + ${i * 20}px)` }}
               >
                 <div className="relative overflow-hidden rounded-[24px] lg:rounded-[32px] shadow-sm">
-                  <img src={p.image} alt={p.title} className="h-[280px] sm:h-[320px] w-full object-cover lg:h-[480px]" loading="lazy" />
+                  <img src={p.image_url || 'https://images.unsplash.com/photo-1541888087856-11b0e0ee0c38?q=80&w=2070&auto=format&fit=crop'} alt={p.title} className="h-[280px] sm:h-[320px] w-full object-cover lg:h-[480px]" loading="lazy" />
                   <div className="absolute inset-0 bg-gradient-to-t from-ink/60 via-transparent to-transparent" />
                   <div className="absolute left-6 top-6 inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-3 py-1.5 text-[11px] uppercase tracking-[0.16em] text-white backdrop-blur">
                     Completed
@@ -84,8 +106,8 @@ function CompletedPage() {
                   </p>
 
                   <div className="mt-8 lg:mt-10 flex flex-col gap-3 lg:gap-4 border-t border-line pt-6 lg:pt-8 w-full">
-                    <Meta icon={Hammer} k="Built-up area" v={p.area} />
-                    <Meta icon={Calendar} k="Completion Year" v={p.year} />
+                    <Meta icon={Hammer} k="Built-up area" v={p.area || "—"} />
+                    <Meta icon={Calendar} k="Completion Year" v={p.year || "—"} />
                     <Meta icon={MapPin} k="Location" v={p.location} />
                   </div>
                 </div>

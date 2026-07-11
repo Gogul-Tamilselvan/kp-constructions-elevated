@@ -36,9 +36,9 @@ export function ServicesPanels() {
                 transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
                 className="relative flex h-full overflow-hidden rounded-3xl border border-white/10 text-left"
               >
-                <img src={s.image} alt="" className="absolute inset-0 h-full w-full object-cover opacity-60 transition-opacity duration-700"
-                  style={{ opacity: isActive ? 0.55 : 0.22 }} loading="lazy" />
-                <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/70 to-transparent" />
+                <img src={s.image} alt="" className="absolute inset-0 h-full w-full object-cover transition-opacity duration-700"
+                  style={{ opacity: isActive ? 0.85 : 0.4 }} loading="lazy" />
+                <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/40 to-transparent" />
                 <div className="relative z-10 flex h-full w-full flex-col justify-between p-7">
                   <div className="flex items-start justify-between">
                     <span className="text-[11px] uppercase tracking-[0.18em] text-white/50">0{i + 1}</span>
@@ -69,8 +69,8 @@ export function ServicesPanels() {
         <div className="mt-12 grid gap-4 lg:hidden">
           {services.map((s, i) => (
             <div key={s.slug} className="relative overflow-hidden rounded-3xl border border-white/10">
-              <img src={s.image} alt="" className="absolute inset-0 h-full w-full object-cover opacity-30" loading="lazy" />
-              <div className="absolute inset-0 bg-gradient-to-t from-ink to-ink/60" />
+              <img src={s.image} alt="" className="absolute inset-0 h-full w-full object-cover opacity-70" loading="lazy" />
+              <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/50 to-transparent" />
               <div className="relative p-6">
                 <span className="text-[11px] uppercase tracking-[0.18em] text-white/50">0{i + 1}</span>
                 <h3 className="mt-3 font-display text-3xl">{s.title}</h3>

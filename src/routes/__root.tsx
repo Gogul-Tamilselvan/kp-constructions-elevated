@@ -100,25 +100,32 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const location = useRouter().state.location;
+  const isAdminOrLogin = location.pathname.startsWith('/admin') || location.pathname === '/login';
+
   return (
     <QueryClientProvider client={queryClient}>
       <LenisProvider>
         <AmbientBackground />
-        <Navbar />
+        {!isAdminOrLogin && <Navbar />}
         <main className="relative min-h-screen">
           <Outlet />
         </main>
-        <Footer />
-        {/* Sticky mobile CTA */}
-        <div className="fixed bottom-0 inset-x-0 z-40 p-4 pb-5 lg:hidden pointer-events-none">
-          <a
-            href="/contact"
-            className="pointer-events-auto flex h-14 w-full items-center justify-center gap-2 rounded-full bg-ink text-[15px] font-medium text-white shadow-lift backdrop-blur transition-colors hover:bg-ink-2"
-          >
-            Get Free Quote
-            <ArrowUpRight className="h-4 w-4" />
-          </a>
-        </div>
+        {!isAdminOrLogin && (
+          <>
+            <Footer />
+            {/* Sticky mobile CTA */}
+            <div className="fixed bottom-0 inset-x-0 z-40 p-4 pb-5 lg:hidden pointer-events-none">
+              <a
+                href="/contact"
+                className="pointer-events-auto flex h-14 w-full items-center justify-center gap-2 rounded-full bg-ink text-[15px] font-medium text-white shadow-lift backdrop-blur transition-colors hover:bg-ink-2"
+              >
+                Get Free Quote
+                <ArrowUpRight className="h-4 w-4" />
+              </a>
+            </div>
+          </>
+        )}
       </LenisProvider>
     </QueryClientProvider>
   );

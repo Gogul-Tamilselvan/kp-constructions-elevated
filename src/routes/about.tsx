@@ -64,6 +64,32 @@ function AboutPage() {
         </div>
       </section>
 
+      {/* Founder Section */}
+      <section className="container-x border-t border-line py-16 lg:py-24">
+        <div className="grid gap-16 lg:grid-cols-[1fr_1fr] lg:gap-24 lg:items-center">
+          <FadeUp className="relative overflow-hidden rounded-[24px] shadow-sm lg:rounded-[32px] order-2 lg:order-1">
+            <img src="/profile.webp" alt="Dhinesh Kumar, Founder & Managing Director" className="h-[400px] w-full object-cover lg:h-[640px]" />
+          </FadeUp>
+          <div className="order-1 lg:order-2">
+            <FadeUp>
+              <div className="text-[11px] uppercase tracking-[0.22em] text-blue">/ Meet Our Founder</div>
+              <h2 className="mt-6 font-display text-display-2 leading-[1.02] tracking-[-0.03em]">
+                Dhinesh Kumar
+              </h2>
+              <p className="mt-2 text-[14px] uppercase tracking-[0.15em] text-muted-ink">Founder & Managing Director</p>
+            </FadeUp>
+            <FadeUp delay={0.15} className="mt-10 space-y-6 text-[16px] leading-[1.75] text-ink-2">
+              <p>
+                Dhinesh Kumar is the visionary founder of KP Constructions, driven by a passion for creating high-quality residential, commercial, and industrial spaces that stand the test of time.
+              </p>
+              <p>
+                With years of hands-on experience in the construction industry, he has built the company on the core values of quality, integrity, innovation, and customer satisfaction. Under his guidance, KP Constructions continues to grow as a trusted construction partner, delivering durable, functional, and aesthetically appealing projects while maintaining the highest standards of safety and professionalism.
+              </p>
+            </FadeUp>
+          </div>
+        </div>
+      </section>
+
       {/* Two-column magazine body + image */}
       <section className="container-x border-t border-line py-16 lg:py-24">
         <div className="grid gap-16 lg:grid-cols-[1fr_1fr] lg:gap-24 lg:items-center">
@@ -89,26 +115,27 @@ function AboutPage() {
 
         <FadeUp delay={0.4} className="mt-24 border-y-2 border-ink py-16">
           <blockquote className="mx-auto max-w-4xl text-center font-display text-display-2 leading-[1.08] tracking-[-0.025em]">
-            "A building outlasts the people who built it. So the people who built it owe it everything."
+            "We don't just construct buildings—we build trust, lasting relationships, and spaces where people can live, work, and grow with confidence."
           </blockquote>
-          <p className="mt-8 text-center text-[11px] uppercase tracking-[0.24em] text-muted-ink">— Founder's note, day one</p>
+          <p className="mt-8 text-center text-[11px] uppercase tracking-[0.24em] text-muted-ink">— Dhinesh Kumar, Founder</p>
         </FadeUp>
       </section>
 
+
       {/* Stats band — dark slab */}
       <section className="bg-ink text-white">
-        <div className="container-x grid gap-y-12 py-16 sm:grid-cols-2 lg:grid-cols-4 lg:py-14">
+        <div className="container-x grid gap-y-12 py-16 sm:grid-cols-1 lg:grid-cols-3 lg:gap-x-12 lg:py-20">
           {[
-            { v: 4, s: "+", l: "Years operating" },
-            { v: 20, s: "+", l: "Major projects" },
-            { v: 1700, s: "K", l: "Sqft built" },
-            { v: 98, s: "%", l: "Repeat clients" },
+            { v: 200, s: "+", l: "Skilled Workforce", d: "Dedicated professionals delivering exceptional quality, precision, and craftsmanship across every project." },
+            { v: 10, s: "+", l: "Experienced Engineers", d: "Industry-qualified engineers providing expert planning, technical excellence, and efficient project execution." },
+            { v: 50, s: "+", l: "Projects Delivered", d: "Successfully completed residential, commercial, and industrial projects with a strong focus on quality, safety, and client satisfaction." },
           ].map((s) => (
             <div key={s.l} className="border-l border-white/15 pl-6">
-              <div className="font-display text-display-1 leading-none">
+              <div className="font-display text-display-1 leading-none text-blue">
                 <Counter to={s.v} suffix={s.s} />
               </div>
-              <div className="mt-4 text-[11px] uppercase tracking-[0.22em] text-white/55">{s.l}</div>
+              <div className="mt-4 font-display text-2xl tracking-tight text-white/95">{s.l}</div>
+              <div className="mt-3 text-[14px] leading-[1.6] text-white/60">{s.d}</div>
             </div>
           ))}
         </div>

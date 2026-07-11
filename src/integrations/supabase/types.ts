@@ -47,6 +47,165 @@ export type Database = {
         }
         Relationships: []
       }
+      seo_settings: {
+        Row: {
+          id: string
+          page_route: string
+          meta_title: string | null
+          meta_description: string | null
+          meta_keywords: string | null
+          created_at: string | null
+          updated_at: string | null
+        }
+        Insert: {
+          id?: string
+          page_route: string
+          meta_title?: string | null
+          meta_description?: string | null
+          meta_keywords?: string | null
+          created_at?: string | null
+          updated_at?: string | null
+        }
+        Update: {
+          id?: string
+          page_route?: string
+          meta_title?: string | null
+          meta_description?: string | null
+          meta_keywords?: string | null
+          created_at?: string | null
+          updated_at?: string | null
+        }
+        Relationships: []
+      }
+      location_pages: {
+        Row: {
+          id: string
+          slug: string
+          location_name: string
+          meta_title: string | null
+          meta_description: string | null
+          content_body: string | null
+          created_at: string | null
+        }
+        Insert: {
+          id?: string
+          slug: string
+          location_name: string
+          meta_title?: string | null
+          meta_description?: string | null
+          content_body?: string | null
+          created_at?: string | null
+        }
+        Update: {
+          id?: string
+          slug?: string
+          location_name?: string
+          meta_title?: string | null
+          meta_description?: string | null
+          content_body?: string | null
+          created_at?: string | null
+        }
+        Relationships: []
+      }
+      gallery: {
+        Row: {
+          id: string
+          title: string
+          image_url: string
+          category: string | null
+          created_at: string | null
+        }
+        Insert: {
+          id?: string
+          title: string
+          image_url: string
+          category?: string | null
+          created_at?: string | null
+        }
+        Update: {
+          id?: string
+          title?: string
+          image_url?: string
+          category?: string | null
+          created_at?: string | null
+        }
+        Relationships: []
+      }
+      projects: {
+        Row: {
+          id: string
+          title: string
+          location: string
+          area: string | null
+          status: string
+          progress: number | null
+          year: string | null
+          type: string
+          image_url: string | null
+          created_at: string | null
+        }
+        Insert: {
+          id?: string
+          title: string
+          location: string
+          area?: string | null
+          status: string
+          progress?: number | null
+          year?: string | null
+          type: string
+          image_url?: string | null
+          created_at?: string | null
+        }
+        Update: {
+          id?: string
+          title?: string
+          location?: string
+          area?: string | null
+          status?: string
+          progress?: number | null
+          year?: string | null
+          type?: string
+          image_url?: string | null
+          created_at?: string | null
+        }
+        Relationships: []
+      }
+      blogs: {
+        Row: {
+          id: string
+          slug: string
+          title: string
+          category: string | null
+          read_time: string | null
+          excerpt: string | null
+          content: string | null
+          image_url: string | null
+          created_at: string | null
+        }
+        Insert: {
+          id?: string
+          slug: string
+          title: string
+          category?: string | null
+          read_time?: string | null
+          excerpt?: string | null
+          content?: string | null
+          image_url?: string | null
+          created_at?: string | null
+        }
+        Update: {
+          id?: string
+          slug?: string
+          title?: string
+          category?: string | null
+          read_time?: string | null
+          excerpt?: string | null
+          content?: string | null
+          image_url?: string | null
+          created_at?: string | null
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never

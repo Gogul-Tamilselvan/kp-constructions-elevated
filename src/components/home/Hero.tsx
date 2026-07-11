@@ -1,134 +1,193 @@
-import { motion, useMotionValue, useSpring, useTransform } from "motion/react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Phone } from "lucide-react";
-import heroImg from "@/assets/hero-construction.jpg";
-import { MaskedText, FadeUp, BlueprintGrid } from "@/components/motion/primitives";
-import { useEffect } from "react";
+
+const DESKTOP_FRAMES = 127;
+const MOBILE_FRAMES = 146;
 
 export function Hero() {
-  const mx = useSpring(useMotionValue(0), { stiffness: 60, damping: 18 });
-  const my = useSpring(useMotionValue(0), { stiffness: 60, damping: 18 });
-  const rx = useTransform(my, [-1, 1], [4, -4]);
-  const ry = useTransform(mx, [-1, 1], [-6, 6]);
-  const tx = useTransform(mx, [-1, 1], [-16, 16]);
-  const ty = useTransform(my, [-1, 1], [-12, 12]);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const containerRef = useRef<HTMLElement>(null);
+  const heroTextRef = useRef<HTMLDivElement>(null);
+  const bgRef = useRef<HTMLDivElement>(null);
 
+  const [loadProgress, setLoadProgress] = useState(0);
+  const [loaded, setLoaded] = useState(false);
+  const framesRef = useRef<HTMLImageElement[]>([]);
+  const tickingRef = useRef(false);
+  const frameCountRef = useRef(DESKTOP_FRAMES);
+
+  // Preload frames based on screen size
   useEffect(() => {
-    const onMove = (e: MouseEvent) => {
-      mx.set((e.clientX / window.innerWidth) * 2 - 1);
-      my.set((e.clientY / window.innerHeight) * 2 - 1);
+    if (typeof window === "undefined") return;
+
+    const isMobile = window.innerWidth <= 768;
+    const frameCount = isMobile ? MOBILE_FRAMES : DESKTOP_FRAMES;
+    const frameDir = isMobile ? '/frames-mobile' : '/frames';
+    
+    frameCountRef.current = frameCount;
+
+    let loadedCount = 0;
+    const imgs: HTMLImageElement[] = [];
+    
+    for (let i = 1; i <= frameCount; i++) {
+      const img = new Image();
+      img.src = `${frameDir}/frame_${String(i).padStart(4, "0")}.jpg`;
+      img.onload = () => {
+        loadedCount++;
+        setLoadProgress(loadedCount / frameCount);
+        if (loadedCount === frameCount) {
+          setLoaded(true);
+        }
+      };
+      imgs.push(img);
+    }
+    framesRef.current = imgs;
+    
+    // Force reload if window crosses breakpoint, to fetch correct frames
+    const handleResizePreload = () => {
+      const nowMobile = window.innerWidth <= 768;
+      if (isMobile !== nowMobile) {
+        window.location.reload();
+      }
     };
-    window.addEventListener("mousemove", onMove);
-    return () => window.removeEventListener("mousemove", onMove);
-  }, [mx, my]);
+    window.addEventListener("resize", handleResizePreload);
+    return () => window.removeEventListener("resize", handleResizePreload);
+  }, []);
+
+  // Scroll handler logic
+  useEffect(() => {
+    if (!loaded) return;
+    const canvas = canvasRef.current;
+    const section = containerRef.current;
+    if (!canvas || !section) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    let cw = 0;
+    let ch = 0;
+    let lastProgress = 0;
+
+    const drawFrame = (index: number) => {
+      if (!framesRef.current[index]) return;
+      const img = framesRef.current[index];
+      const imgRatio = img.naturalWidth / img.naturalHeight;
+      const canvasRatio = cw / ch;
+
+      let drawW, drawH, drawX, drawY;
+
+      // Cover fit logic (applies perfectly to both desktop and mobile vertical videos)
+      if (canvasRatio > imgRatio) {
+        drawW = cw; drawH = cw / imgRatio;
+      } else {
+        drawH = ch; drawW = ch * imgRatio;
+      }
+
+      drawX = (cw - drawW) / 2;
+      drawY = (ch - drawH) / 2;
+      
+      ctx.fillStyle = "#111827"; 
+      ctx.fillRect(0, 0, cw, ch);
+      ctx.drawImage(img, drawX, drawY, drawW, drawH);
+    };
+
+    const resizeCanvas = () => {
+      const dpr = window.devicePixelRatio || 1;
+      cw = window.innerWidth;
+      ch = window.innerHeight;
+      canvas.width = cw * dpr;
+      canvas.height = ch * dpr;
+      canvas.style.width = cw + "px";
+      canvas.style.height = ch + "px";
+      ctx.scale(dpr, dpr);
+      
+      const frameCount = frameCountRef.current;
+      drawFrame(Math.min(frameCount - 1, Math.floor(lastProgress * frameCount)));
+    };
+
+    const handleScroll = () => {
+      if (tickingRef.current) return;
+      tickingRef.current = true;
+      requestAnimationFrame(() => {
+        const rect = section.getBoundingClientRect();
+        const scrollableHeight = section.offsetHeight - window.innerHeight;
+        const progress = Math.min(1, Math.max(0, -rect.top / scrollableHeight));
+        lastProgress = progress;
+
+        const frameCount = frameCountRef.current;
+        const frameIndex = Math.min(frameCount - 1, Math.floor(progress * frameCount));
+        drawFrame(frameIndex);
+
+        if (heroTextRef.current) {
+          const opacity = Math.max(0, 1 - progress / 0.15); // Fade out over first 15%
+          heroTextRef.current.style.opacity = String(opacity);
+          heroTextRef.current.style.transform = `translateY(${progress * 100}px)`; 
+        }
+        if (bgRef.current) {
+           const opacity = Math.max(0, 1 - progress / 0.1); 
+           bgRef.current.style.opacity = String(opacity);
+        }
+
+        tickingRef.current = false;
+      });
+    };
+
+    window.addEventListener("resize", resizeCanvas);
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    
+    // Initial setup
+    resizeCanvas();
+    handleScroll();
+
+    return () => {
+      window.removeEventListener("resize", resizeCanvas);
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, [loaded]);
 
   return (
-    <section className="relative isolate overflow-hidden pt-[96px] lg:pt-[110px]">
-      <BlueprintGrid className="opacity-[0.55]" />
-      {/* Drawn construction lines */}
-      <svg aria-hidden className="pointer-events-none absolute inset-0 -z-10 h-full w-full" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
-        <motion.path d="M0 720 L520 720 L640 580 L900 580 L1020 460 L1440 460" stroke="rgba(35,135,219,0.18)" strokeWidth="1" fill="none" pathLength={1} strokeDasharray={1} initial={{ strokeDashoffset: 1 }} animate={{ strokeDashoffset: 0 }} transition={{ duration: 2.5, ease: "easeInOut" }} />
-        <motion.path d="M120 0 L120 320 M280 0 L280 220 M1320 0 L1320 380" stroke="rgba(109,190,46,0.18)" strokeWidth="1" fill="none" pathLength={1} strokeDasharray={1} initial={{ strokeDashoffset: 1 }} animate={{ strokeDashoffset: 0 }} transition={{ duration: 2.5, ease: "easeInOut", delay: 0.3 }} />
-      </svg>
-      <div className="absolute right-[-10%] top-[20%] -z-10 h-[600px] w-[600px] rounded-full opacity-50 blur-[120px]"
-        style={{ background: "radial-gradient(circle at 30% 30%, rgba(35,135,219,0.35), transparent 60%), radial-gradient(circle at 70% 70%, rgba(109,190,46,0.25), transparent 60%)" }} />
-
-      <div className="container-x relative grid items-center gap-12 pb-24 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16 lg:pb-32">
-        {/* LEFT */}
-        <div className="relative">
-          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}
-            className="inline-flex items-center gap-2.5 rounded-full border border-line bg-paper/60 py-1.5 pl-1.5 pr-4 text-[12px] font-medium uppercase tracking-[0.16em] text-ink-2 backdrop-blur">
-            <span className="grid h-6 w-6 place-items-center rounded-full bg-gradient-to-br from-blue to-green text-[10px] text-white">04</span>
-            Years building India
-          </motion.div>
-
-          <h1 className="mt-7 font-display text-display-1 leading-[0.95] tracking-[-0.04em]">
-            <MaskedText>Building tomorrow's</MaskedText>
-            <br />
-            <MaskedText>infrastructure,</MaskedText>{" "}
-            <MaskedText><em className="font-display italic gradient-text">today.</em></MaskedText>
-          </h1>
-
-          <FadeUp delay={0.4} className="mt-7 max-w-[520px] text-[17px] leading-[1.65] text-muted-ink">
-            From 5-acre industrial campuses to multi-specialty hospitals, KP Constructions delivers engineering-grade buildings with discipline, safety and pride — across South India.
-          </FadeUp>
-
-          <FadeUp delay={0.55} className="mt-9 flex flex-wrap items-center gap-3">
-            <a href="/contact" className="group inline-flex h-14 items-center gap-2 rounded-full bg-ink pl-7 pr-2 text-[15px] font-medium text-white transition-colors hover:bg-ink-2">
-              Start a project
-              <span className="grid h-10 w-10 place-items-center rounded-full bg-gradient-to-br from-blue to-green text-white transition-transform duration-500 group-hover:rotate-45">
-                <ArrowUpRight className="h-5 w-5" />
-              </span>
-            </a>
-            <a href="tel:+918610836498" className="inline-flex h-14 items-center gap-3 rounded-full border border-line bg-paper/70 px-6 text-[15px] font-medium backdrop-blur transition-colors hover:border-ink/30">
-              <span className="grid h-8 w-8 place-items-center rounded-full bg-ink text-white"><Phone className="h-3.5 w-3.5" /></span>
-              Call us directly
-            </a>
-          </FadeUp>
-
-          <FadeUp delay={0.7} className="mt-14 grid max-w-md grid-cols-3 gap-6 border-t border-line pt-7">
-            {[
-              { v: "20+", l: "Major builds" },
-              { v: "1.7M", l: "Sqft delivered" },
-              { v: "98%", l: "Repeat clients" },
-            ].map((s) => (
-              <div key={s.l}>
-                <div className="font-display text-3xl tracking-tight">{s.v}</div>
-                <div className="mt-1 text-[12px] uppercase tracking-[0.14em] text-muted-ink">{s.l}</div>
-              </div>
-            ))}
-          </FadeUp>
+    <section ref={containerRef} className="relative w-full" style={{ height: "400vh" }}>
+      {!loaded && (
+        <div className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-paper">
+          <div className="mb-4 font-display text-xl text-ink">Loading Experience...</div>
+          <div className="h-1 w-48 overflow-hidden rounded-full bg-line">
+            <div 
+              className="h-full bg-blue transition-all duration-200 ease-out" 
+              style={{ width: `${loadProgress * 100}%` }}
+            />
+          </div>
         </div>
+      )}
 
-        {/* RIGHT */}
-        <div className="relative">
-          <motion.div style={{ rotateX: rx, rotateY: ry, transformPerspective: 1200 }} className="relative">
-            <motion.div
-              initial={{ opacity: 0, scale: 1.05, filter: "blur(20px)" }}
-              animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
-              transition={{ duration: 1.4, ease: [0.22, 1, 0.36, 1] }}
-              className="relative aspect-[4/5] overflow-hidden rounded-[32px] shadow-lift"
-            >
-              <img src={heroImg} alt="KP Constructions site team reviewing structural progress at sunset" className="h-full w-full object-cover" width={1600} height={1920} />
-              <div className="absolute inset-0 bg-gradient-to-t from-ink/40 via-transparent to-transparent" />
-            </motion.div>
+      <div className="sticky top-0 h-screen w-full overflow-hidden bg-ink">
+        <canvas ref={canvasRef} className="absolute inset-0 z-0 h-full w-full object-cover" />
+        
+        <div ref={bgRef} className="pointer-events-none absolute inset-0 z-0 bg-gradient-to-t from-ink/90 via-ink/40 to-transparent" />
 
-            {/* Floating glass consultation card */}
-            <motion.div
-              style={{ x: tx, y: ty }}
-              initial={{ opacity: 0, y: 40 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1, delay: 0.7, ease: [0.22, 1, 0.36, 1] }}
-              className="absolute -left-6 bottom-10 w-[290px] rounded-3xl border border-white/40 bg-white/80 p-5 shadow-lift backdrop-blur-xl md:-left-12"
-            >
-              <div className="flex items-center gap-3">
-                <div className="grid h-11 w-11 place-items-center rounded-2xl bg-gradient-to-br from-blue to-green text-white"><Phone className="h-5 w-5" /></div>
-                <div>
-                  <div className="text-[12px] uppercase tracking-[0.14em] text-muted-ink">Free consultation</div>
-                  <div className="font-display text-xl leading-tight">Talk to an engineer</div>
-                </div>
-              </div>
-              <a href="/contact" className="mt-4 inline-flex w-full items-center justify-between rounded-full bg-ink px-4 py-2.5 text-sm text-white">
-                Book a 30-min call <ArrowUpRight className="h-4 w-4" />
+        {/* Hero Text Overlay */}
+        <div ref={heroTextRef} className="pointer-events-none absolute inset-0 z-10 flex flex-col justify-center px-4 md:px-12 lg:px-24">
+          <div className="container-x mt-20 md:mt-32">
+            <h1 className="mt-7 font-display text-display-1 leading-[0.95] tracking-[-0.04em] text-white">
+              Building tomorrow's<br />
+              infrastructure, <em className="font-display italic gradient-text">today.</em>
+            </h1>
+
+            <p className="mt-7 max-w-[520px] text-[17px] leading-[1.65] text-paper-2/80">
+              From 5-acre industrial campuses to multi-specialty hospitals, KP Constructions delivers engineering-grade buildings with discipline, safety and pride — across South India.
+            </p>
+
+            <div className="pointer-events-auto mt-9 flex flex-wrap items-center gap-3">
+              <a href="/contact" className="group inline-flex h-14 items-center gap-2 rounded-full bg-white pl-7 pr-2 text-[15px] font-medium text-ink transition-colors hover:bg-paper-2">
+                Start a project
+                <span className="grid h-10 w-10 place-items-center rounded-full bg-ink text-white transition-transform duration-500 group-hover:rotate-45">
+                  <ArrowUpRight className="h-5 w-5" />
+                </span>
               </a>
-            </motion.div>
-
-            {/* Floating stat card */}
-            <motion.div
-              style={{ x: useTransform(mx, [-1, 1], [12, -12]), y: useTransform(my, [-1, 1], [8, -8]) }}
-              initial={{ opacity: 0, x: 30 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 1, delay: 0.9 }}
-              className="absolute -right-3 top-10 hidden w-[180px] rounded-2xl border border-line bg-paper p-4 shadow-lift md:-right-8 lg:block"
-            >
-              <div className="text-[11px] uppercase tracking-[0.14em] text-muted-ink">Current sites</div>
-              <div className="mt-2 font-display text-4xl">07</div>
-              <div className="mt-3 flex items-center gap-1">
-                {[...Array(7)].map((_, i) => (
-                  <span key={i} className="h-1.5 flex-1 rounded-full" style={{ background: i < 5 ? "linear-gradient(90deg,#2387DB,#6DBE2E)" : "#e5e7eb" }} />
-                ))}
-              </div>
-            </motion.div>
-          </motion.div>
+              <a href="tel:+918610836498" className="inline-flex h-14 items-center gap-3 rounded-full border border-white/20 bg-ink-2/40 px-6 text-[15px] font-medium text-white backdrop-blur transition-colors hover:border-white/40">
+                <span className="grid h-8 w-8 place-items-center rounded-full bg-white text-ink"><Phone className="h-3.5 w-3.5" /></span>
+                Call us directly
+              </a>
+            </div>
+          </div>
         </div>
       </div>
     </section>
